@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard & Inventory Portal - Sri Bhavani Automobiles</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sba: {
+              red: '#dc2626',
+              dark: '#0f172a',
+              accent: '#f97316',
+              bgLight: '#f8fafc',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ======================================================== -->
+  <!-- TOP SYSTEM HEADER -->
+  <!-- ======================================================== -->
+  <aside class="bg-white border-b border-slate-200 text-xs py-2 px-4 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live Store Operations
+        </span>
+        <span class="text-slate-500 text-[11px] hidden md:inline">
+          <i data-lucide="map-pin" class="w-3 h-3 inline text-slate-400"></i> Mummidivaram - 533216, Dr. B.R. Ambedkar Konaseema District
+        </span>
+      </div>
+      <div class="flex items-center gap-4 text-[11px] text-slate-600">
+        <span id="live-clock" class="font-mono text-slate-500"></span>
+        <span class="text-slate-300">|</span>
+        <a href="tel:+919494137072" class="hover:text-red-600 font-bold flex items-center gap-1">
+          <i data-lucide="phone" class="w-3 h-3 text-emerald-600"></i> +91 94941 37072
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================== -->
+  <!-- MAIN DASHBOARD NAVBAR -->
+  <!-- ======================================================== -->
+  <header class="bg-white border-b border-slate-200 sticky top-8 z-40 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="flex items-center gap-2">
+          <img src="images/logo.png" alt="Sri Bhavani Automobiles" class="brand-logo-img h-10 w-auto">
+        </a>
+        <div class="hidden sm:block pl-3 border-l border-slate-200">
+          <span class="text-xs font-black uppercase tracking-wider text-slate-900 block">Owner Portal</span>
+          <span class="text-[10px] text-slate-400 font-medium">Inventory & Sales Dashboard</span>
+        </div>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="openAddProductModal()" class="btn-primary-glow flex items-center gap-1.5 px-3 sm:px-4 py-2 text-white rounded-xl text-xs font-bold transition">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>Add Spare Part</span>
+        </button>
+
+        <button onclick="exportToCSV()" class="flex items-center gap-1.5 px-3 sm:px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold transition" title="Export stock list as CSV">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Export CSV</span>
+        </button>
+
+        <a href="index.html" class="flex items-center gap-1.5 px-3 py-2 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 rounded-xl text-xs font-bold transition">
+          <i data-lucide="external-link" class="w-4 h-4 text-red-600"></i>
+          <span class="hidden sm:inline">View Storefront</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- MAIN DASHBOARD CONTENT -->
+  <!-- ======================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-8">
+
+    <!-- HERO GREETING & SUMMARY -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-white border border-slate-200/90 p-6 rounded-3xl shadow-xs">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <h1 class="text-2xl font-black text-slate-900">Sri Bhavani Automobiles</h1>
+          <span class="px-2.5 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-200 text-[10px] font-black uppercase">Central Store Hub</span>
+        </div>
+        <p class="text-xs text-slate-500">
+          Real-time inventory levels, WhatsApp orders, mechanic accounts & stock health overview.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs">
+        <button onclick="refreshDashboardData()" class="flex items-center gap-1.5 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold transition">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh Stats
+        </button>
+        <button onclick="broadcastLowStockWhatsApp()" class="flex items-center gap-1.5 px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl font-bold transition">
+          <i data-lucide="message-square" class="w-3.5 h-3.5 text-emerald-600"></i> Supplier Stock Request
+        </button>
+      </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- 4 EXECUTIVE KPI STAT CARDS -->
+    <!-- ======================================================== -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 card-3d-wrap">
+      
+      <!-- Card 1: Total SKUs -->
+      <div class="dashboard-card card-3d stat-card-elevate p-5 bg-white">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Catalogued SKUs</span>
+          <div class="w-9 h-9 rounded-xl bg-red-50 text-red-600 flex items-center justify-center border border-red-100">
+            <i data-lucide="package" class="w-4 h-4"></i>
+          </div>
+        </div>
+        <div class="text-2xl font-black text-slate-900" id="kpi-total-skus">--</div>
+        <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+          <span class="text-emerald-600 font-bold">100% OEM</span> verified parts
+        </div>
+      </div>
+
+      <!-- Card 2: Total Units In Stock -->
+      <div class="dashboard-card card-3d stat-card-elevate p-5 bg-white">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Shelf Units</span>
+          <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100">
+            <i data-lucide="boxes" class="w-4 h-4"></i>
+          </div>
+        </div>
+        <div class="text-2xl font-black text-slate-900" id="kpi-total-units">--</div>
+        <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+          <span class="text-blue-600 font-bold">Available</span> for instant counter dispatch
+        </div>
+      </div>
+
+      <!-- Card 3: Inventory Valuation -->
+      <div class="dashboard-card card-3d stat-card-elevate p-5 bg-white">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Inventory Value</span>
+          <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100">
+            <i data-lucide="indian-rupee" class="w-4 h-4"></i>
+          </div>
+        </div>
+        <div class="text-2xl font-black text-slate-900" id="kpi-inventory-val">₹--</div>
+        <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+          <span class="text-emerald-600 font-bold">₹ MRP Value:</span> <span id="kpi-mrp-val">₹--</span>
+        </div>
+      </div>
+
+      <!-- Card 4: Low Stock Alerts -->
+      <div class="dashboard-card card-3d stat-card-elevate p-5 bg-white border-amber-200">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold text-amber-700 uppercase tracking-wider">Low Stock Warnings</span>
+          <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200">
+            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+          </div>
+        </div>
+        <div class="text-2xl font-black text-amber-600" id="kpi-low-stock">--</div>
+        <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+          Items below 10 units threshold
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- INTERACTIVE DASHBOARD TABS -->
+    <!-- ======================================================== -->
+    <div class="bg-white border border-slate-200/90 rounded-3xl shadow-xs overflow-hidden">
+      
+      <!-- Tab Headers -->
+      <div class="flex border-b border-slate-200 px-6 pt-2 bg-slate-50/50 overflow-x-auto scrollbar-none gap-2">
+        <button onclick="switchTab('inventory')" id="tab-btn-inventory" class="dashboard-tab-btn active px-4 py-3 text-xs font-black flex items-center gap-2 rounded-t-xl">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span>Inventory & Stock Counter</span>
+          <span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[10px]" id="tab-inventory-count">0</span>
+        </button>
+
+        <button onclick="switchTab('orders')" id="tab-btn-orders" class="dashboard-tab-btn px-4 py-3 text-xs font-bold text-slate-600 flex items-center gap-2 rounded-t-xl hover:text-slate-900">
+          <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+          <span>Recent Orders & WhatsApp Leads</span>
+          <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px]">6</span>
+        </button>
+
+        <button onclick="switchTab('mechanics')" id="tab-btn-mechanics" class="dashboard-tab-btn px-4 py-3 text-xs font-bold text-slate-600 flex items-center gap-2 rounded-t-xl hover:text-slate-900">
+          <i data-lucide="wrench" class="w-4 h-4"></i>
+          <span>Mechanic & Garage B2B Ledger</span>
+          <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px]">4</span>
+        </button>
+
+        <button onclick="switchTab('analytics')" id="tab-btn-analytics" class="dashboard-tab-btn px-4 py-3 text-xs font-bold text-slate-600 flex items-center gap-2 rounded-t-xl hover:text-slate-900">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>Brand Analytics</span>
+        </button>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- TAB 1: INVENTORY & STOCK MANAGER -->
+      <!-- ======================================================== -->
+      <div id="tab-content-inventory" class="p-6 space-y-6">
+        
+        <!-- Search and Filters Bar -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          
+          <!-- Search Input -->
+          <div class="md:col-span-5 relative">
+            <input type="text" 
+                   id="inventory-search" 
+                   oninput="filterInventory()"
+                   placeholder="Search part name, bike model, or OEM part number..." 
+                   class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-red-500">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+          </div>
+
+          <!-- Category Filter -->
+          <div class="md:col-span-3">
+            <select id="inventory-cat-filter" onchange="filterInventory()" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 px-3 text-xs text-slate-800 font-medium focus:bg-white focus:outline-none focus:border-red-500">
+              <option value="all">All Categories</option>
+              <option value="Engine Parts">Engine Parts</option>
+              <option value="Brakes & Discs">Brakes & Discs</option>
+              <option value="Transmission & Drive">Transmission & Drive</option>
+              <option value="Electricals & Ignition">Electricals & Ignition</option>
+              <option value="Lubricants & Fluids">Lubricants & Fluids</option>
+              <option value="Suspension & Chassis">Suspension & Chassis</option>
+            </select>
+          </div>
+
+          <!-- Brand Filter -->
+          <div class="md:col-span-2">
+            <select id="inventory-brand-filter" onchange="filterInventory()" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 px-3 text-xs text-slate-800 font-medium focus:bg-white focus:outline-none focus:border-red-500">
+              <option value="all">All Brands</option>
+              <option value="Hero">Hero</option>
+              <option value="Honda">Honda</option>
+              <option value="Bajaj">Bajaj</option>
+              <option value="TVS">TVS</option>
+              <option value="Royal Enfield">Royal Enfield</option>
+              <option value="Yamaha">Yamaha</option>
+              <option value="Universal">Universal / Lubes</option>
+            </select>
+          </div>
+
+          <!-- Stock Level Filter -->
+          <div class="md:col-span-2">
+            <select id="inventory-stock-filter" onchange="filterInventory()" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 px-3 text-xs text-slate-800 font-medium focus:bg-white focus:outline-none focus:border-red-500">
+              <option value="all">All Stock Levels</option>
+              <option value="in_stock">In Stock (&ge; 10)</option>
+              <option value="low_stock">Low Stock (&lt; 10)</option>
+              <option value="out_stock">Out of Stock (0)</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Inventory Table -->
+        <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider text-[11px]">
+              <tr>
+                <th class="py-3 px-4">Part Details</th>
+                <th class="py-3 px-4">Brand & Category</th>
+                <th class="py-3 px-4">Fitment Models</th>
+                <th class="py-3 px-4 text-right">Price / MRP</th>
+                <th class="py-3 px-4 text-center">Stock Count</th>
+                <th class="py-3 px-4 text-center">Status</th>
+                <th class="py-3 px-4 text-center">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-table-body" class="divide-y divide-slate-100 bg-white">
+              <!-- Dynamically populated via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+          <div id="inventory-record-summary">Showing all products</div>
+          <div class="text-[11px] text-slate-400">
+            💡 Click <strong class="text-slate-700">[-]</strong> or <strong class="text-slate-700">[+]</strong> on any part to update shelf stock immediately.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- TAB 2: RECENT ORDERS & LEADS -->
+      <!-- ======================================================== -->
+      <div id="tab-content-orders" class="p-6 space-y-6 hidden">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-black text-slate-900">Recent Customer WhatsApp Orders & Inquiries</h3>
+            <p class="text-xs text-slate-500">Dispatched from Mummidivaram main counter</p>
+          </div>
+          <button onclick="showToast('Synced latest WhatsApp leads', 'info')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition flex items-center gap-1">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh Leads
+          </button>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider text-[11px]">
+              <tr>
+                <th class="py-3 px-4">Order ID & Date</th>
+                <th class="py-3 px-4">Customer Info</th>
+                <th class="py-3 px-4">Bike & Ordered Parts</th>
+                <th class="py-3 px-4 text-right">Amount</th>
+                <th class="py-3 px-4 text-center">Status</th>
+                <th class="py-3 px-4 text-center">Direct Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 bg-white">
+              <tr class="hover:bg-slate-50/70 transition">
+                <td class="py-3 px-4">
+                  <div class="font-mono font-bold text-slate-900">SBA-ORD-2026-9042</div>
+                  <div class="text-[10px] text-slate-400">Today, 03:45 PM</div>
+                </td>
+                <td class="py-3 px-4">
+                  <div class="font-bold text-slate-900">K. Ramesh Raju</div>
+                  <div class="text-[11px] text-slate-500">+91 98481 22341 • Mummidivaram</div>
+                </td>
+                <td class="py-3 px-4">
+                  <div class="font-bold text-slate-800">Hero Splendor Plus</div>
+                  <div class="text-[11px] text-slate-500">Cylinder Piston Kit + Castrol Activ 4T</div>
+                </td>
+                <td class="py-3 px-4 text-right">
+                  <div class="font-black text-slate-900">₹1,840</div>
+                  <div class="text-[10px] text-emerald-600 font-bold">UPI Paid</div>
+                </td>
+                <td class="py-3 px-4 text-center">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    Dispatched
+                  </span>
+                </td>
+                <td class="py-3 px-4 text-center">
+                  <a href="https://wa.me/919494137072?text=Hello%20Ramesh%20garu,%20Your%20order%20SBA-ORD-2026-9042%20has%20been%20dispatched%20from%20Sri%20Bhavani%20Automobiles." target="_blank" class="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg font-bold text-[11px] inline-flex items-center gap-1 transition">
+                    <i data-lucide="message-circle" class="w-3 h-3 text-emerald-600"></i> WhatsApp
+                  </a>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-slate-50/70 transition">
+                <td class="py-3 px-4">
+                  <div class="font-mono font-bold text-slate-900">SBA-ORD-2026-9041</div>
+                  <div class="text-[10px] text-slate-400">Today, 01:15 PM</div>
+                </td>
+                <td class="py-3 px-4">
+                  <div class="font-bold text-slate-900">M. Venkatesh</div>
+                  <div class="text-[11px] text-slate-500">+91 94401 88123 • Amalapuram</div>
+                </td>
+                <td class="py-3 px-4">
+                  <div class="font-bold text-slate-800">Royal Enfield Classic 350</div>
+                  <div class="text-[11px] text-slate-500">Clutch Plate Set (5 Plates)</div>
+                </td>
+                <td class="py-3 px-4 text-right">
+                  <div class="font-black text-slate-900">₹1,199</div>
+                  <div class="text-[10px] text-blue-600 font-bold">Counter Pickup</div>
+                </td>
+                <td class="py-3 px-4 text-center">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+                    Ready for Pickup
+                  </span>
+                </td>
+                <td class="py-3 px-4 text-center">
+                  <a href="https://wa.me/919494137072?text=Hello%20Venkatesh,%20Your%20Royal%20Enfield%20Clutch%20Plate%20is%20ready%20at%20Sri%20Bhavani%20Automobiles%20Mummidivaram." target="_blank" class="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg font-bold text-[11px] inline-flex items-center gap-1 transition">
+                    <i data-lucide="message-circle" class="w-3 h-3 text-emerald-600"></i> WhatsApp
+                  </a>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-slate-50/70 transition">
+                <td class="py-3 px-4">
+                  <div class="font-mono font-bold text-slate-900">SBA-ORD-2026-9040</div>
+                  <div class="text-[10px] text-slate-400">Today, 11:20 AM</div>
+                </td>
+                <td class="py-3 px-4">
+                  <div class="font-bold text-slate-900">P. Suresh Kumar</div>
+                  <div class="text-[11px] text-slate-500">+91 99890 55412 • Kakinada</div>
+                </td>
+                <td class="py-3 px-4">
+                  <div class="font-bold text-slate-800">Yamaha R15 V3</div>
+                  <div class="text-[11px] text-slate-500">Front Ceramic Brake Pads + Motul 7100</div>
+                </td>
+                <td class="py-3 px-4 text-right">
+                  <div class="font-black text-slate-900">₹1,245</div>
+                  <div class="text-[10px] text-amber-600 font-bold">Courier DTDC</div>
+                </td>
+                <td class="py-3 px-4 text-center">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                    In Transit
+                  </span>
+                </td>
+                <td class="py-3 px-4 text-center">
+                  <a href="https://wa.me/919494137072?text=Hello%20Suresh,%20Your%20tracking%20number%20for%20order%20SBA-ORD-2026-9040." target="_blank" class="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg font-bold text-[11px] inline-flex items-center gap-1 transition">
+                    <i data-lucide="message-circle" class="w-3 h-3 text-emerald-600"></i> WhatsApp
+                  </a>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-slate-50/70 transition">
+                <td class="py-3 px-4">
+                  <div class="font-mono font-bold text-slate-900">SBA-ORD-2026-9039</div>
+                  <div class="text-[10px] text-slate-400">Yesterday</div>
+                </td>
+                <td class="py-3 px-4">
+                  <div class="font-bold text-slate-900">B. Appa Rao</div>
+                  <div class="text-[11px] text-slate-500">+91 98492 33145 • Yanam</div>
+                </td>
+                <td class="py-3 px-4">
+                  <div class="font-bold text-slate-800">Bajaj Pulsar 150</div>
+                  <div class="text-[11px] text-slate-500">Rolon Brass Chain Sprocket Kit</div>
+                </td>
+                <td class="py-3 px-4 text-right">
+                  <div class="font-black text-slate-900">₹1,180</div>
+                  <div class="text-[10px] text-emerald-600 font-bold">Delivered</div>
+                </td>
+                <td class="py-3 px-4 text-center">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    Completed
+                  </span>
+                </td>
+                <td class="py-3 px-4 text-center">
+                  <button onclick="showToast('Receipt printed for SBA-ORD-2026-9039', 'success')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold text-[11px] inline-flex items-center gap-1 transition">
+                    <i data-lucide="printer" class="w-3 h-3"></i> Print
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- TAB 3: MECHANIC & WORKSHOP B2B LEDGER -->
+      <!-- ======================================================== -->
+      <div id="tab-content-mechanics" class="p-6 space-y-6 hidden">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-black text-slate-900">Local Workshop & Mechanic Accounts (B2B)</h3>
+            <p class="text-xs text-slate-500">Mummidivaram & Konaseema Partner Mechanics</p>
+          </div>
+          <button onclick="showToast('New mechanic registration requested', 'info')" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <i data-lucide="user-plus" class="w-4 h-4"></i> Add Mechanic Account
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm">Sri Sai Multi-Brand Auto Garage</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black">Active Dealer</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">Mechanic: Master Ramana • Mummidivaram Bus Stand Road (+91 94405 12890)</p>
+            <div class="grid grid-cols-3 gap-2 bg-white p-3 rounded-xl border border-slate-200 text-center mb-3">
+              <div>
+                <span class="text-[10px] text-slate-400 block uppercase">Monthly Parts</span>
+                <span class="font-black text-slate-900">₹24,800</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-400 block uppercase">Margin</span>
+                <span class="font-black text-emerald-600">20% Wholesale</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-400 block uppercase">Balance</span>
+                <span class="font-black text-slate-900">₹0 (Clear)</span>
+              </div>
+            </div>
+            <a href="https://wa.me/919494137072?text=Hi%20Master%20Ramana,%20Here%20is%20your%20monthly%20statement%20from%20Sri%20Bhavani%20Automobiles." target="_blank" class="w-full py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-600"></i> Send WhatsApp Statement
+            </a>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm">Konaseema Bike Service Point</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black">Active Dealer</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">Mechanic: Siva Kumar • Main Road, Amalapuram (+91 98481 55620)</p>
+            <div class="grid grid-cols-3 gap-2 bg-white p-3 rounded-xl border border-slate-200 text-center mb-3">
+              <div>
+                <span class="text-[10px] text-slate-400 block uppercase">Monthly Parts</span>
+                <span class="font-black text-slate-900">₹36,400</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-400 block uppercase">Margin</span>
+                <span class="font-black text-emerald-600">22% Wholesale</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-400 block uppercase">Balance</span>
+                <span class="font-black text-amber-600">₹3,200</span>
+              </div>
+            </div>
+            <a href="https://wa.me/919494137072?text=Hi%20Siva%20Kumar,%20Here%20is%20your%20statement%20from%20Sri%20Bhavani%20Automobiles." target="_blank" class="w-full py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-600"></i> Send WhatsApp Statement
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- TAB 4: BRAND & CATEGORY ANALYTICS -->
+      <!-- ======================================================== -->
+      <div id="tab-content-analytics" class="p-6 space-y-6 hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Brand Share Distribution -->
+          <div class="p-5 rounded-2xl bg-white border border-slate-200">
+            <h4 class="text-xs font-black uppercase tracking-wider text-slate-900 mb-4">Stock Share by Motorcycle Brand</h4>
+            <div class="space-y-3" id="brand-distribution-meters">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Category Breakdown -->
+          <div class="p-5 rounded-2xl bg-white border border-slate-200">
+            <h4 class="text-xs font-black uppercase tracking-wider text-slate-900 mb-4">Fast-Moving Spares Categories</h4>
+            <div class="space-y-3" id="category-distribution-meters">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- ADD PRODUCT MODAL -->
+  <!-- ======================================================== -->
+  <div id="add-product-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 border border-slate-200 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-red-50 text-red-600 flex items-center justify-center border border-red-100">
+            <i data-lucide="package-plus" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-black text-slate-900">Add New Spare Part</h3>
+            <p class="text-[11px] text-slate-400">Add authentic part to Sri Bhavani Automobiles</p>
+          </div>
+        </div>
+        <button onclick="closeAddProductModal()" class="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleNewProductSubmit(event)" class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Part Name *</label>
+          <input type="text" id="new-part-name" required placeholder="e.g. Hero Splendor Genuine Carburetor Assembly" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-red-500">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Brand *</label>
+            <select id="new-part-brand" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-red-500">
+              <option value="Hero">Hero</option>
+              <option value="Honda">Honda</option>
+              <option value="Bajaj">Bajaj</option>
+              <option value="TVS">TVS</option>
+              <option value="Royal Enfield">Royal Enfield</option>
+              <option value="Yamaha">Yamaha</option>
+              <option value="Suzuki">Suzuki</option>
+              <option value="Universal">Universal</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Category *</label>
+            <select id="new-part-category" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-red-500">
+              <option value="Engine Parts">Engine Parts</option>
+              <option value="Brakes & Discs">Brakes & Discs</option>
+              <option value="Transmission & Drive">Transmission & Drive</option>
+              <option value="Electricals & Ignition">Electricals & Ignition</option>
+              <option value="Lubricants & Fluids">Lubricants & Fluids</option>
+              <option value="Suspension & Chassis">Suspension & Chassis</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Compatible Bike Models (Comma separated) *</label>
+          <input type="text" id="new-part-models" required placeholder="e.g. Splendor Plus, HF Deluxe, Passion Pro" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-red-500">
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">OEM Part #</label>
+            <input type="text" id="new-part-oem" placeholder="e.g. 16100-KCC-900" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-red-500">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Selling Price (₹) *</label>
+            <input type="number" id="new-part-price" required min="1" placeholder="950" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-red-500">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">MRP (₹) *</label>
+            <input type="number" id="new-part-mrp" required min="1" placeholder="1200" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-red-500">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Initial Stock Units *</label>
+          <input type="number" id="new-part-stock" required min="0" value="15" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-red-500">
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeAddProductModal()" class="w-1/2 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition">Cancel</button>
+          <button type="submit" class="w-1/2 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-md">
+            <i data-lucide="check" class="w-4 h-4"></i> Save Part
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 text-center py-5 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>
+        © 2026 <strong>Sri Bhavani Automobiles</strong>. All rights reserved. Mummidivaram, Andhra Pradesh.
+      </div>
+      <div>
+        Helpline: <a href="tel:+919494137072" class="font-bold text-slate-800 hover:text-red-600">+91 94941 37072</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/products-data.js"></script>
+  <script>
+    // Live Dashboard Management Logic
+    let currentProducts = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Clone products data
+      if (typeof PRODUCTS_DATA !== 'undefined') {
+        currentProducts = JSON.parse(JSON.stringify(PRODUCTS_DATA));
+      } else {
+        currentProducts = [];
+      }
+
+      updateLiveClock();
+      setInterval(updateLiveClock, 1000);
+
+      renderDashboardKPIs();
+      renderInventoryTable(currentProducts);
+      renderAnalytics();
+      lucide.createIcons();
+      init3DTilt();
+    });
+
+    function updateLiveClock() {
+      const now = new Date();
+      const clockEl = document.getElementById('live-clock');
+      if (clockEl) {
+        clockEl.textContent = now.toLocaleDateString('en-IN', { weekday: 'short', month: 'short', day: 'numeric' }) + ' ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      }
+    }
+
+    function renderDashboardKPIs() {
+      const totalSkus = currentProducts.length;
+      const totalUnits = currentProducts.reduce((sum, p) => sum + (Number(p.stock) || 0), 0);
+      const inventoryVal = currentProducts.reduce((sum, p) => sum + ((Number(p.price) || 0) * (Number(p.stock) || 0)), 0);
+      const mrpVal = currentProducts.reduce((sum, p) => sum + ((Number(p.mrp) || 0) * (Number(p.stock) || 0)), 0);
+      const lowStockCount = currentProducts.filter(p => (Number(p.stock) || 0) < 10).length;
+
+      document.getElementById('kpi-total-skus').textContent = totalSkus.toLocaleString('en-IN');
+      document.getElementById('kpi-total-units').textContent = totalUnits.toLocaleString('en-IN');
+      document.getElementById('kpi-inventory-val').textContent = '₹' + inventoryVal.toLocaleString('en-IN');
+      document.getElementById('kpi-mrp-val').textContent = '₹' + mrpVal.toLocaleString('en-IN');
+      document.getElementById('kpi-low-stock').textContent = lowStockCount;
+      document.getElementById('tab-inventory-count').textContent = totalSkus;
+    }
+
+    function renderInventoryTable(items) {
+      const tbody = document.getElementById('inventory-table-body');
+      tbody.innerHTML = '';
+
+      if (items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-slate-400">No spare parts match your filter criteria.</td></tr>`;
+        document.getElementById('inventory-record-summary').textContent = `Showing 0 products`;
+        return;
+      }
+
+      document.getElementById('inventory-record-summary').textContent = `Showing ${items.length} of ${currentProducts.length} spare parts`;
+
+      items.forEach(part => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/80 transition';
+
+        const stock = Number(part.stock) || 0;
+        let statusBadge = '';
+        if (stock === 0) {
+          statusBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-50 text-rose-700 border border-rose-200">Out of Stock</span>`;
+        } else if (stock < 10) {
+          statusBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Low Stock (${stock})</span>`;
+        } else {
+          statusBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">In Stock (${stock})</span>`;
+        }
+
+        const models = Array.isArray(part.compatibleModels) ? part.compatibleModels.slice(0, 3).join(', ') : 'Universal';
+        const img = part.image || 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=120&q=80';
+
+        tr.innerHTML = `
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-3">
+              <img src="${img}" alt="${part.name}" class="w-10 h-10 object-cover rounded-xl border border-slate-200 shrink-0">
+              <div>
+                <div class="font-bold text-slate-900 leading-snug">${part.name}</div>
+                <div class="text-[11px] font-mono text-slate-400">OEM: ${part.oemNumber || 'OEM-GEN-01'}</div>
+              </div>
+            </div>
+          </td>
+          <td class="py-3 px-4">
+            <div class="font-bold text-slate-800">${part.brand}</div>
+            <div class="text-[11px] text-slate-500">${part.category}</div>
+          </td>
+          <td class="py-3 px-4">
+            <div class="text-slate-600 max-w-xs truncate" title="${part.compatibleModels ? part.compatibleModels.join(', ') : ''}">${models}</div>
+          </td>
+          <td class="py-3 px-4 text-right">
+            <div class="font-black text-slate-900">₹${Number(part.price).toLocaleString('en-IN')}</div>
+            <div class="text-[10px] text-slate-400 line-through">MRP: ₹${Number(part.mrp).toLocaleString('en-IN')}</div>
+          </td>
+          <td class="py-3 px-4 text-center">
+            <div class="inline-flex items-center gap-1.5 bg-slate-100 p-1 rounded-lg border border-slate-200">
+              <button onclick="adjustStock('${part.id}', -1)" class="stock-counter-btn" title="Decrease stock">-</button>
+              <span class="w-8 text-center font-bold font-mono text-slate-900">${stock}</span>
+              <button onclick="adjustStock('${part.id}', 1)" class="stock-counter-btn" title="Increase stock">+</button>
+            </div>
+          </td>
+          <td class="py-3 px-4 text-center">
+            ${statusBadge}
+          </td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="quickOrderWhatsApp('${part.id}')" class="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-lg transition" title="Order more stock on WhatsApp">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+            </button>
+          </td>
+        `;
+
+        tbody.appendChild(tr);
+      });
+
+      lucide.createIcons();
+    }
+
+    function filterInventory() {
+      const query = (document.getElementById('inventory-search').value || '').toLowerCase().trim();
+      const cat = document.getElementById('inventory-cat-filter').value;
+      const brand = document.getElementById('inventory-brand-filter').value;
+      const stockFilter = document.getElementById('inventory-stock-filter').value;
+
+      const filtered = currentProducts.filter(item => {
+        const matchesQuery = !query || 
+          item.name.toLowerCase().includes(query) ||
+          (item.oemNumber && item.oemNumber.toLowerCase().includes(query)) ||
+          (item.compatibleModels && item.compatibleModels.some(m => m.toLowerCase().includes(query)));
+
+        const matchesCat = cat === 'all' || item.category === cat;
+        const matchesBrand = brand === 'all' || item.brand === brand;
+        
+        const stock = Number(item.stock) || 0;
+        let matchesStock = true;
+        if (stockFilter === 'in_stock') matchesStock = stock >= 10;
+        else if (stockFilter === 'low_stock') matchesStock = stock > 0 && stock < 10;
+        else if (stockFilter === 'out_stock') matchesStock = stock === 0;
+
+        return matchesQuery && matchesCat && matchesBrand && matchesStock;
+      });
+
+      renderInventoryTable(filtered);
+    }
+
+    function adjustStock(id, delta) {
+      const item = currentProducts.find(p => p.id === id);
+      if (item) {
+        item.stock = Math.max(0, (Number(item.stock) || 0) + delta);
+        renderDashboardKPIs();
+        filterInventory();
+        showToast(`Updated stock for ${item.name} to ${item.stock}`, 'success');
+      }
+    }
+
+    function switchTab(tab) {
+      const tabs = ['inventory', 'orders', 'mechanics', 'analytics'];
+      tabs.forEach(t => {
+        const content = document.getElementById(`tab-content-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tab) {
+          content.classList.remove('hidden');
+          btn.classList.add('active');
+          btn.classList.remove('text-slate-600');
+        } else {
+          content.classList.add('hidden');
+          btn.classList.remove('active');
+          btn.classList.add('text-slate-600');
+        }
+      });
+      lucide.createIcons();
+    }
+
+    function renderAnalytics() {
+      // Brand share
+      const brandCounts = {};
+      currentProducts.forEach(p => {
+        brandCounts[p.brand] = (brandCounts[p.brand] || 0) + 1;
+      });
+
+      const brandContainer = document.getElementById('brand-distribution-meters');
+      brandContainer.innerHTML = '';
+      const total = currentProducts.length || 1;
+
+      Object.entries(brandCounts).sort((a,b) => b[1] - a[1]).slice(0, 6).forEach(([brand, count]) => {
+        const pct = Math.round((count / total) * 100);
+        brandContainer.innerHTML += `
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+              <span>${brand}</span>
+              <span>${count} parts (${pct}%)</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+              <div class="bg-red-600 h-2 rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      // Categories
+      const catCounts = {};
+      currentProducts.forEach(p => {
+        catCounts[p.category] = (catCounts[p.category] || 0) + 1;
+      });
+
+      const catContainer = document.getElementById('category-distribution-meters');
+      catContainer.innerHTML = '';
+      Object.entries(catCounts).sort((a,b) => b[1] - a[1]).slice(0, 6).forEach(([cat, count]) => {
+        const pct = Math.round((count / total) * 100);
+        catContainer.innerHTML += `
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+              <span>${cat}</span>
+              <span>${count} parts (${pct}%)</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+              <div class="bg-blue-600 h-2 rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function openAddProductModal() {
+      document.getElementById('add-product-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeAddProductModal() {
+      document.getElementById('add-product-modal').classList.add('hidden');
+    }
+
+    function handleNewProductSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-part-name').value.trim();
+      const brand = document.getElementById('new-part-brand').value;
+      const category = document.getElementById('new-part-category').value;
+      const models = document.getElementById('new-part-models').value.split(',').map(m => m.trim());
+      const oemNumber = document.getElementById('new-part-oem').value.trim() || 'OEM-' + Date.now().toString().slice(-6);
+      const price = Number(document.getElementById('new-part-price').value) || 0;
+      const mrp = Number(document.getElementById('new-part-mrp').value) || price;
+      const stock = Number(document.getElementById('new-part-stock').value) || 0;
+
+      const newPart = {
+        id: 'sba-custom-' + Date.now(),
+        name,
+        brand,
+        category,
+        compatibleModels: models,
+        oemNumber,
+        price,
+        mrp,
+        stock,
+        rating: 5.0,
+        reviewsCount: 1,
+        image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=400&q=80',
+        description: `${name} authentic spare part for ${models.join(', ')}. Sourced by Sri Bhavani Automobiles Mummidivaram.`
+      };
+
+      currentProducts.unshift(newPart);
+      closeAddProductModal();
+      renderDashboardKPIs();
+      filterInventory();
+      renderAnalytics();
+      showToast(`Added "${name}" successfully!`, 'success');
+    }
+
+    function exportToCSV() {
+      const headers = ['Part Name', 'OEM Number', 'Brand', 'Category', 'Price (INR)', 'MRP (INR)', 'Stock Units', 'Compatible Models'];
+      const rows = currentProducts.map(p => [
+        `"${(p.name || '').replace(/"/g, '""')}"`,
+        `"${p.oemNumber || ''}"`,
+        `"${p.brand || ''}"`,
+        `"${p.category || ''}"`,
+        p.price || 0,
+        p.mrp || 0,
+        p.stock || 0,
+        `"${(p.compatibleModels ? p.compatibleModels.join(', ') : '').replace(/"/g, '""')}"`
+      ]);
+
+      const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', `Sri_Bhavani_Automobiles_Inventory_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Inventory exported to CSV!', 'success');
+    }
+
+    function quickOrderWhatsApp(id) {
+      const part = currentProducts.find(p => p.id === id);
+      if (!part) return;
+      const text = encodeURIComponent(`Hi Distributor / SBA Counter, Need to reorder spare part: ${part.name} (OEM: ${part.oemNumber || 'N/A'}). Current stock: ${part.stock} units. Sri Bhavani Automobiles, Mummidivaram.`);
+      window.open(`https://wa.me/919494137072?text=${text}`, '_blank');
+    }
+
+    function broadcastLowStockWhatsApp() {
+      const lowItems = currentProducts.filter(p => (Number(p.stock) || 0) < 10);
+      const list = lowItems.slice(0, 5).map(p => `- ${p.name} (${p.stock} units left)`).join('\n');
+      const text = encodeURIComponent(`Urgent Stock Reorder Request from Sri Bhavani Automobiles, Mummidivaram:\n\n${list}\n\nPlease dispatch fresh batches.`);
+      window.open(`https://wa.me/919494137072?text=${text}`, '_blank');
+    }
+
+    function refreshDashboardData() {
+      renderDashboardKPIs();
+      filterInventory();
+      renderAnalytics();
+      showToast('Dashboard metrics refreshed live!', 'info');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const bg = type === 'success' ? 'bg-emerald-50 text-emerald-900 border-emerald-300' : 'bg-slate-900 text-white border-slate-700';
+      toast.className = `toast px-4 py-3 rounded-2xl border text-xs font-bold shadow-lg flex items-center gap-2 ${bg}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => { toast.remove(); }, 3500);
+    }
+
+    function init3DTilt() {
+      const cards = document.querySelectorAll('.card-3d, .dashboard-card');
+      cards.forEach(card => {
+        if (card.dataset.tiltBound) return;
+        card.dataset.tiltBound = 'true';
+
+        let bounds;
+        let isHovered = false;
+
+        card.addEventListener('mouseenter', () => {
+          bounds = card.getBoundingClientRect();
+          isHovered = true;
+          card.style.transition = 'transform 0.12s ease-out, box-shadow 0.25s ease';
+        });
+
+        card.addEventListener('mousemove', (e) => {
+          if (!isHovered || !bounds) return;
+          const mouseX = e.clientX - bounds.left;
+          const mouseY = e.clientY - bounds.top;
+          const xPct = (mouseX / bounds.width) - 0.5;
+          const yPct = (mouseY / bounds.height) - 0.5;
+
+          const rotX = (-yPct * 10).toFixed(2);
+          const rotY = (xPct * 10).toFixed(2);
+
+          card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px) scale3d(1.02, 1.02, 1.02)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          isHovered = false;
+          card.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px) scale3d(1, 1, 1)';
+        });
+      });
+    }
+  </script>
+</body>
+</html>
