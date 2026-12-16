@@ -46,7 +46,7 @@
   <!-- ======================================================== -->
   <!-- TOP SYSTEM HEADER -->
   <!-- ======================================================== -->
-  <aside class="bg-white border-b border-slate-200 text-xs py-2 px-4 sticky top-0 z-50">
+  <aside class="bg-white border-b border-slate-200 text-xs py-2 px-4">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
       <div class="flex items-center gap-3">
         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">
@@ -69,7 +69,7 @@
   <!-- ======================================================== -->
   <!-- MAIN DASHBOARD NAVBAR -->
   <!-- ======================================================== -->
-  <header class="bg-white border-b border-slate-200 sticky top-8 z-40 shadow-xs">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
       
       <!-- Brand Logo -->
@@ -996,6 +996,8 @@
     }
 
     function init3DTilt() {
+      if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
+
       const cards = document.querySelectorAll('.card-3d, .dashboard-card');
       cards.forEach(card => {
         if (card.dataset.tiltBound) return;
@@ -1007,7 +1009,7 @@
         card.addEventListener('mouseenter', () => {
           bounds = card.getBoundingClientRect();
           isHovered = true;
-          card.style.transition = 'transform 0.12s ease-out, box-shadow 0.25s ease';
+          card.style.transition = 'transform 0.14s ease-out, box-shadow 0.25s ease';
         });
 
         card.addEventListener('mousemove', (e) => {
@@ -1017,16 +1019,16 @@
           const xPct = (mouseX / bounds.width) - 0.5;
           const yPct = (mouseY / bounds.height) - 0.5;
 
-          const rotX = (-yPct * 10).toFixed(2);
-          const rotY = (xPct * 10).toFixed(2);
+          const rotX = (-yPct * 3.5).toFixed(2);
+          const rotY = (xPct * 3.5).toFixed(2);
 
-          card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px) scale3d(1.02, 1.02, 1.02)`;
+          card.style.transform = `perspective(1200px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-4px)`;
         });
 
         card.addEventListener('mouseleave', () => {
           isHovered = false;
-          card.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
-          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px) scale3d(1, 1, 1)';
+          card.style.transition = 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+          card.style.transform = '';
         });
       });
     }

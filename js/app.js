@@ -159,9 +159,9 @@ function renderProducts() {
       (product.compatibleModels.length > 2 ? ` +${product.compatibleModels.length - 2} more` : '');
 
     return `
-      <div class="spare-card card-3d bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col group relative">
-        <!-- Badge Tags (3D Layer) -->
-        <div class="absolute top-3 left-3 z-10 flex flex-col gap-1 items-start layer-3d-30 pointer-events-none">
+      <div class="spare-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col group relative">
+        <!-- Badge Tags -->
+        <div class="absolute top-3 left-3 z-10 flex flex-col gap-1 items-start pointer-events-none">
           ${product.badge ? `
             <span class="px-2.5 py-1 text-xs font-bold rounded-lg ${product.badge.includes('Sale') || product.badge.includes('Deal') || product.badge.includes('%') ? 'badge-sale' : 'badge-popular'} shadow-sm">
               ${product.badge}
@@ -174,15 +174,15 @@ function renderProducts() {
           ` : ''}
         </div>
 
-        <!-- Wishlist Button (3D Layer) -->
+        <!-- Wishlist Button -->
         <button onclick="toggleWishlist('${product.id}')" 
-                class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 backdrop-blur shadow-sm border border-slate-200 flex items-center justify-center text-slate-500 hover:text-red-600 transition layer-3d-30 ${isWishlisted ? 'text-red-600 bg-red-50 border-red-200' : ''}"
+                class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 backdrop-blur shadow-sm border border-slate-200 flex items-center justify-center text-slate-500 hover:text-red-600 transition ${isWishlisted ? 'text-red-600 bg-red-50 border-red-200' : ''}"
                 title="${isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}">
           <i data-lucide="heart" class="w-4 h-4 ${isWishlisted ? 'fill-red-600' : ''}"></i>
         </button>
 
         <!-- Product Image Container -->
-        <div class="relative bg-slate-100/70 pt-[75%] overflow-hidden cursor-pointer layer-3d-10" onclick="openQuickView('${product.id}')">
+        <div class="relative bg-slate-100/70 pt-[75%] overflow-hidden cursor-pointer" onclick="openQuickView('${product.id}')">
           <img src="${product.image}" alt="${product.name}" 
                loading="lazy"
                class="card-img-zoom absolute inset-0 w-full h-full object-cover">
@@ -1337,9 +1337,11 @@ function toggleMobileMenu() {
 // 3D INTERACTIVE MOUSE TILT ENGINE
 // ----------------------------------------------------
 function init3DTilt() {
-  const cards = document.querySelectorAll('.card-3d, .spare-card, .category-card-tile, .stat-card-elevate');
+  if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
+
+  const cards = document.querySelectorAll('.spare-card, .category-card-tile, .stat-card-elevate');
   cards.forEach(card => {
-    if (card.dataset.tiltBound) return;
+    if (card.dataset.tiltBound || card.querySelector('form, select, input')) return;
     card.dataset.tiltBound = 'true';
 
     let bounds;
@@ -1348,7 +1350,7 @@ function init3DTilt() {
     card.addEventListener('mouseenter', () => {
       bounds = card.getBoundingClientRect();
       isHovered = true;
-      card.style.transition = 'transform 0.12s ease-out, box-shadow 0.25s ease';
+      card.style.transition = 'transform 0.14s ease-out, box-shadow 0.25s ease';
     });
 
     card.addEventListener('mousemove', (e) => {
@@ -1358,16 +1360,16 @@ function init3DTilt() {
       const xPct = (mouseX / bounds.width) - 0.5;
       const yPct = (mouseY / bounds.height) - 0.5;
 
-      const rotX = (-yPct * 10).toFixed(2);
-      const rotY = (xPct * 10).toFixed(2);
+      const rotX = (-yPct * 3.5).toFixed(2);
+      const rotY = (xPct * 3.5).toFixed(2);
 
-      card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-8px) scale3d(1.02, 1.02, 1.02)`;
+      card.style.transform = `perspective(1200px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-5px)`;
     });
 
     card.addEventListener('mouseleave', () => {
       isHovered = false;
-      card.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
-      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px) scale3d(1, 1, 1)';
+      card.style.transition = 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+      card.style.transform = '';
     });
   });
 }
