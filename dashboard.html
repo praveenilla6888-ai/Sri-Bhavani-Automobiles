@@ -210,13 +210,13 @@
         <button onclick="switchTab('orders')" id="tab-btn-orders" class="dashboard-tab-btn px-4 py-3 text-xs font-bold text-slate-600 flex items-center gap-2 rounded-t-xl hover:text-slate-900">
           <i data-lucide="shopping-cart" class="w-4 h-4"></i>
           <span>Recent Orders & WhatsApp Leads</span>
-          <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px]">6</span>
+          <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px]" id="tab-orders-count">0</span>
         </button>
 
         <button onclick="switchTab('mechanics')" id="tab-btn-mechanics" class="dashboard-tab-btn px-4 py-3 text-xs font-bold text-slate-600 flex items-center gap-2 rounded-t-xl hover:text-slate-900">
           <i data-lucide="wrench" class="w-4 h-4"></i>
           <span>Mechanic & Garage B2B Ledger</span>
-          <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px]">4</span>
+          <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px]" id="tab-mechanics-count">0</span>
         </button>
 
         <button onclick="switchTab('analytics')" id="tab-btn-analytics" class="dashboard-tab-btn px-4 py-3 text-xs font-bold text-slate-600 flex items-center gap-2 rounded-t-xl hover:text-slate-900">
@@ -322,10 +322,10 @@
       <div id="tab-content-orders" class="p-6 space-y-6 hidden">
         <div class="flex items-center justify-between">
           <div>
-            <h3 class="text-sm font-black text-slate-900">Recent Customer WhatsApp Orders & Inquiries</h3>
-            <p class="text-xs text-slate-500">Dispatched from Mummidivaram main counter</p>
+            <h3 class="text-sm font-black text-slate-900">Recent Customer Orders &amp; Inquiries</h3>
+            <p class="text-xs text-slate-500">Live orders &amp; spare inquiries synced with Mummidivaram counter backend</p>
           </div>
-          <button onclick="showToast('Synced latest WhatsApp leads', 'info')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition flex items-center gap-1">
+          <button onclick="refreshDashboardData()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition flex items-center gap-1">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh Leads
           </button>
         </div>
@@ -334,132 +334,25 @@
           <table class="w-full text-left text-xs border-collapse">
             <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider text-[11px]">
               <tr>
-                <th class="py-3 px-4">Order ID & Date</th>
+                <th class="py-3 px-4">Order ID &amp; Date</th>
                 <th class="py-3 px-4">Customer Info</th>
-                <th class="py-3 px-4">Bike & Ordered Parts</th>
+                <th class="py-3 px-4">Bike &amp; Ordered Parts</th>
                 <th class="py-3 px-4 text-right">Amount</th>
                 <th class="py-3 px-4 text-center">Status</th>
                 <th class="py-3 px-4 text-center">Direct Action</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100 bg-white">
-              <tr class="hover:bg-slate-50/70 transition">
-                <td class="py-3 px-4">
-                  <div class="font-mono font-bold text-slate-900">SBA-ORD-2026-9042</div>
-                  <div class="text-[10px] text-slate-400">Today, 03:45 PM</div>
-                </td>
-                <td class="py-3 px-4">
-                  <div class="font-bold text-slate-900">K. Ramesh Raju</div>
-                  <div class="text-[11px] text-slate-500">+91 98481 22341 • Mummidivaram</div>
-                </td>
-                <td class="py-3 px-4">
-                  <div class="font-bold text-slate-800">Hero Splendor Plus</div>
-                  <div class="text-[11px] text-slate-500">Cylinder Piston Kit + Castrol Activ 4T</div>
-                </td>
-                <td class="py-3 px-4 text-right">
-                  <div class="font-black text-slate-900">₹1,840</div>
-                  <div class="text-[10px] text-emerald-600 font-bold">UPI Paid</div>
-                </td>
-                <td class="py-3 px-4 text-center">
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                    Dispatched
-                  </span>
-                </td>
-                <td class="py-3 px-4 text-center">
-                  <a href="https://wa.me/919494137072?text=Hello%20Ramesh%20garu,%20Your%20order%20SBA-ORD-2026-9042%20has%20been%20dispatched%20from%20Sri%20Bhavani%20Automobiles." target="_blank" class="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg font-bold text-[11px] inline-flex items-center gap-1 transition">
-                    <i data-lucide="message-circle" class="w-3 h-3 text-emerald-600"></i> WhatsApp
-                  </a>
-                </td>
-              </tr>
-
-              <tr class="hover:bg-slate-50/70 transition">
-                <td class="py-3 px-4">
-                  <div class="font-mono font-bold text-slate-900">SBA-ORD-2026-9041</div>
-                  <div class="text-[10px] text-slate-400">Today, 01:15 PM</div>
-                </td>
-                <td class="py-3 px-4">
-                  <div class="font-bold text-slate-900">M. Venkatesh</div>
-                  <div class="text-[11px] text-slate-500">+91 94401 88123 • Amalapuram</div>
-                </td>
-                <td class="py-3 px-4">
-                  <div class="font-bold text-slate-800">Royal Enfield Classic 350</div>
-                  <div class="text-[11px] text-slate-500">Clutch Plate Set (5 Plates)</div>
-                </td>
-                <td class="py-3 px-4 text-right">
-                  <div class="font-black text-slate-900">₹1,199</div>
-                  <div class="text-[10px] text-blue-600 font-bold">Counter Pickup</div>
-                </td>
-                <td class="py-3 px-4 text-center">
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
-                    Ready for Pickup
-                  </span>
-                </td>
-                <td class="py-3 px-4 text-center">
-                  <a href="https://wa.me/919494137072?text=Hello%20Venkatesh,%20Your%20Royal%20Enfield%20Clutch%20Plate%20is%20ready%20at%20Sri%20Bhavani%20Automobiles%20Mummidivaram." target="_blank" class="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg font-bold text-[11px] inline-flex items-center gap-1 transition">
-                    <i data-lucide="message-circle" class="w-3 h-3 text-emerald-600"></i> WhatsApp
-                  </a>
-                </td>
-              </tr>
-
-              <tr class="hover:bg-slate-50/70 transition">
-                <td class="py-3 px-4">
-                  <div class="font-mono font-bold text-slate-900">SBA-ORD-2026-9040</div>
-                  <div class="text-[10px] text-slate-400">Today, 11:20 AM</div>
-                </td>
-                <td class="py-3 px-4">
-                  <div class="font-bold text-slate-900">P. Suresh Kumar</div>
-                  <div class="text-[11px] text-slate-500">+91 99890 55412 • Kakinada</div>
-                </td>
-                <td class="py-3 px-4">
-                  <div class="font-bold text-slate-800">Yamaha R15 V3</div>
-                  <div class="text-[11px] text-slate-500">Front Ceramic Brake Pads + Motul 7100</div>
-                </td>
-                <td class="py-3 px-4 text-right">
-                  <div class="font-black text-slate-900">₹1,245</div>
-                  <div class="text-[10px] text-amber-600 font-bold">Courier DTDC</div>
-                </td>
-                <td class="py-3 px-4 text-center">
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                    In Transit
-                  </span>
-                </td>
-                <td class="py-3 px-4 text-center">
-                  <a href="https://wa.me/919494137072?text=Hello%20Suresh,%20Your%20tracking%20number%20for%20order%20SBA-ORD-2026-9040." target="_blank" class="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg font-bold text-[11px] inline-flex items-center gap-1 transition">
-                    <i data-lucide="message-circle" class="w-3 h-3 text-emerald-600"></i> WhatsApp
-                  </a>
-                </td>
-              </tr>
-
-              <tr class="hover:bg-slate-50/70 transition">
-                <td class="py-3 px-4">
-                  <div class="font-mono font-bold text-slate-900">SBA-ORD-2026-9039</div>
-                  <div class="text-[10px] text-slate-400">Yesterday</div>
-                </td>
-                <td class="py-3 px-4">
-                  <div class="font-bold text-slate-900">B. Appa Rao</div>
-                  <div class="text-[11px] text-slate-500">+91 98492 33145 • Yanam</div>
-                </td>
-                <td class="py-3 px-4">
-                  <div class="font-bold text-slate-800">Bajaj Pulsar 150</div>
-                  <div class="text-[11px] text-slate-500">Rolon Brass Chain Sprocket Kit</div>
-                </td>
-                <td class="py-3 px-4 text-right">
-                  <div class="font-black text-slate-900">₹1,180</div>
-                  <div class="text-[10px] text-emerald-600 font-bold">Delivered</div>
-                </td>
-                <td class="py-3 px-4 text-center">
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                    Completed
-                  </span>
-                </td>
-                <td class="py-3 px-4 text-center">
-                  <button onclick="showToast('Receipt printed for SBA-ORD-2026-9039', 'success')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold text-[11px] inline-flex items-center gap-1 transition">
-                    <i data-lucide="printer" class="w-3 h-3"></i> Print
-                  </button>
-                </td>
-              </tr>
+            <tbody id="orders-table-body" class="divide-y divide-slate-100 bg-white">
+              <tr><td colspan="6" class="py-8 text-center text-slate-400">Loading orders...</td></tr>
             </tbody>
           </table>
+        </div>
+
+        <div class="pt-2">
+          <h4 class="text-xs font-black uppercase tracking-wider text-slate-800 mb-3">Latest Storefront &amp; Contact Inquiries</h4>
+          <div id="inquiries-feed-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 text-slate-400">Loading inquiries...</div>
+          </div>
         </div>
       </div>
 
@@ -469,66 +362,16 @@
       <div id="tab-content-mechanics" class="p-6 space-y-6 hidden">
         <div class="flex items-center justify-between">
           <div>
-            <h3 class="text-sm font-black text-slate-900">Local Workshop & Mechanic Accounts (B2B)</h3>
-            <p class="text-xs text-slate-500">Mummidivaram & Konaseema Partner Mechanics</p>
+            <h3 class="text-sm font-black text-slate-900">Local Workshop &amp; Mechanic Accounts (B2B)</h3>
+            <p class="text-xs text-slate-500">Mummidivaram &amp; Konaseema Partner Mechanics</p>
           </div>
-          <button onclick="showToast('New mechanic registration requested', 'info')" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+          <button onclick="openAddMechanicModal()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5">
             <i data-lucide="user-plus" class="w-4 h-4"></i> Add Mechanic Account
           </button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-bold text-slate-900 text-sm">Sri Sai Multi-Brand Auto Garage</span>
-              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black">Active Dealer</span>
-            </div>
-            <p class="text-xs text-slate-500 mb-3">Mechanic: Master Ramana • Mummidivaram Bus Stand Road (+91 94405 12890)</p>
-            <div class="grid grid-cols-3 gap-2 bg-white p-3 rounded-xl border border-slate-200 text-center mb-3">
-              <div>
-                <span class="text-[10px] text-slate-400 block uppercase">Monthly Parts</span>
-                <span class="font-black text-slate-900">₹24,800</span>
-              </div>
-              <div>
-                <span class="text-[10px] text-slate-400 block uppercase">Margin</span>
-                <span class="font-black text-emerald-600">20% Wholesale</span>
-              </div>
-              <div>
-                <span class="text-[10px] text-slate-400 block uppercase">Balance</span>
-                <span class="font-black text-slate-900">₹0 (Clear)</span>
-              </div>
-            </div>
-            <a href="https://wa.me/919494137072?text=Hi%20Master%20Ramana,%20Here%20is%20your%20monthly%20statement%20from%20Sri%20Bhavani%20Automobiles." target="_blank" class="w-full py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition">
-              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-600"></i> Send WhatsApp Statement
-            </a>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-bold text-slate-900 text-sm">Konaseema Bike Service Point</span>
-              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black">Active Dealer</span>
-            </div>
-            <p class="text-xs text-slate-500 mb-3">Mechanic: Siva Kumar • Main Road, Amalapuram (+91 98481 55620)</p>
-            <div class="grid grid-cols-3 gap-2 bg-white p-3 rounded-xl border border-slate-200 text-center mb-3">
-              <div>
-                <span class="text-[10px] text-slate-400 block uppercase">Monthly Parts</span>
-                <span class="font-black text-slate-900">₹36,400</span>
-              </div>
-              <div>
-                <span class="text-[10px] text-slate-400 block uppercase">Margin</span>
-                <span class="font-black text-emerald-600">22% Wholesale</span>
-              </div>
-              <div>
-                <span class="text-[10px] text-slate-400 block uppercase">Balance</span>
-                <span class="font-black text-amber-600">₹3,200</span>
-              </div>
-            </div>
-            <a href="https://wa.me/919494137072?text=Hi%20Siva%20Kumar,%20Here%20is%20your%20statement%20from%20Sri%20Bhavani%20Automobiles." target="_blank" class="w-full py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition">
-              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-600"></i> Send WhatsApp Statement
-            </a>
-          </div>
-
+        <div id="mechanics-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-400">Loading mechanic ledger...</div>
         </div>
       </div>
 
@@ -655,6 +498,57 @@
     </div>
   </div>
 
+  <!-- MODAL: ADD MECHANIC ACCOUNT -->
+  <div id="add-mechanic-modal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-3xl w-full max-w-md shadow-2xl overflow-hidden animate-[fadeIn_0.2s_ease]">
+      <div class="p-5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="wrench" class="w-5 h-5 text-emerald-600"></i>
+          <h3 class="font-extrabold text-sm text-slate-900">Register Partner Mechanic (B2B)</h3>
+        </div>
+        <button onclick="closeAddMechanicModal()" class="p-1 text-slate-400 hover:text-slate-800 rounded-lg transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form onsubmit="handleNewMechanicSubmit(event)" class="p-6 space-y-3.5 text-xs">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Garage / Workshop Name *</label>
+          <input type="text" id="new-mech-garage" required placeholder="e.g. Balaji Bike Care" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Mechanic / Owner Name *</label>
+            <input type="text" id="new-mech-owner" required placeholder="e.g. Srinivas Rao" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">10-Digit Mobile *</label>
+            <input type="tel" id="new-mech-phone" required placeholder="9848012345" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Location / Town</label>
+            <input type="text" id="new-mech-location" placeholder="Mummidivaram" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Wholesale Tier</label>
+            <select id="new-mech-tier" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900">
+              <option value="18% Wholesale">18% Wholesale</option>
+              <option value="20% Wholesale" selected>20% Wholesale</option>
+              <option value="22% Wholesale">22% Wholesale</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeAddMechanicModal()" class="w-1/2 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition">Cancel</button>
+          <button type="submit" class="w-1/2 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-md">
+            <i data-lucide="check" class="w-4 h-4"></i> Save Mechanic
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Notification Container -->
   <div id="toast-container" class="toast-container"></div>
 
@@ -672,12 +566,15 @@
 
   <!-- Scripts -->
   <script src="js/products-data.js"></script>
+  <script src="js/api-client.js"></script>
   <script>
     // Live Dashboard Management Logic
     let currentProducts = [];
+    let currentOrders = [];
+    let currentInquiries = [];
+    let currentMechanics = [];
 
     document.addEventListener('DOMContentLoaded', () => {
-      // Clone products data
       if (typeof PRODUCTS_DATA !== 'undefined') {
         currentProducts = JSON.parse(JSON.stringify(PRODUCTS_DATA));
       } else {
@@ -692,7 +589,45 @@
       renderAnalytics();
       lucide.createIcons();
       init3DTilt();
+      loadDashboardFromBackend();
     });
+
+    function escDash(str) {
+      return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    async function loadDashboardFromBackend() {
+      if (!window.SbaApi || window.SbaApi.isStaticOnly()) {
+        renderOrdersTable();
+        renderInquiriesList();
+        renderMechanicsGrid();
+        return;
+      }
+      try {
+        const [prodRes, ordRes, inqRes, mechRes] = await Promise.all([
+          window.SbaApi.getProducts(),
+          window.SbaApi.getOrders(),
+          window.SbaApi.getInquiries(),
+          window.SbaApi.getMechanics()
+        ]);
+        if (Array.isArray(prodRes.products)) currentProducts = prodRes.products;
+        if (Array.isArray(ordRes.orders)) currentOrders = ordRes.orders;
+        if (Array.isArray(inqRes.inquiries)) currentInquiries = inqRes.inquiries;
+        if (Array.isArray(mechRes.mechanics)) currentMechanics = mechRes.mechanics;
+
+        renderDashboardKPIs();
+        filterInventory();
+        renderAnalytics();
+        renderOrdersTable();
+        renderInquiriesList();
+        renderMechanicsGrid();
+      } catch (err) {
+        console.warn('Dashboard using local fallback data:', err.message);
+        renderOrdersTable();
+        renderInquiriesList();
+        renderMechanicsGrid();
+      }
+    }
 
     function updateLiveClock() {
       const now = new Date();
@@ -778,9 +713,14 @@
             ${statusBadge}
           </td>
           <td class="py-3 px-4 text-center">
-            <button onclick="quickOrderWhatsApp('${part.id}')" class="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-lg transition" title="Order more stock on WhatsApp">
-              <i data-lucide="message-circle" class="w-4 h-4"></i>
-            </button>
+            <div class="inline-flex items-center gap-1">
+              <button onclick="quickOrderWhatsApp('${part.id}')" class="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-lg transition" title="Order more stock on WhatsApp">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+              </button>
+              <button onclick="deletePart('${part.id}')" class="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition" title="Delete part">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
           </td>
         `;
 
@@ -817,13 +757,220 @@
       renderInventoryTable(filtered);
     }
 
-    function adjustStock(id, delta) {
+    async function adjustStock(id, delta) {
       const item = currentProducts.find(p => p.id === id);
-      if (item) {
-        item.stock = Math.max(0, (Number(item.stock) || 0) + delta);
-        renderDashboardKPIs();
-        filterInventory();
-        showToast(`Updated stock for ${item.name} to ${item.stock}`, 'success');
+      if (!item) return;
+
+      const prevStock = Number(item.stock) || 0;
+      item.stock = Math.max(0, prevStock + delta);
+      renderDashboardKPIs();
+      filterInventory();
+
+      if (window.SbaApi && !window.SbaApi.isStaticOnly()) {
+        try {
+          const res = await window.SbaApi.updateProduct(id, { delta });
+          if (res.product) {
+            item.stock = res.product.stock;
+            renderDashboardKPIs();
+            filterInventory();
+          }
+          showToast(`Saved stock for ${item.name}: ${item.stock}`, 'success');
+          return;
+        } catch (err) {
+          item.stock = prevStock;
+          renderDashboardKPIs();
+          filterInventory();
+          showToast(err.message || 'Failed to save stock update', 'info');
+          return;
+        }
+      }
+      showToast(`Updated stock for ${item.name} to ${item.stock}`, 'success');
+    }
+
+    async function deletePart(id) {
+      const item = currentProducts.find(p => p.id === id);
+      if (!item) return;
+      if (window.SbaApi && !window.SbaApi.isStaticOnly()) {
+        try {
+          await window.SbaApi.deleteProduct(id);
+        } catch (err) {
+          showToast(err.message || 'Failed to remove spare part', 'info');
+          return;
+        }
+      }
+      currentProducts = currentProducts.filter(p => p.id !== id);
+      renderDashboardKPIs();
+      filterInventory();
+      renderAnalytics();
+      showToast(`Removed "${item.name}" from inventory`, 'success');
+    }
+
+    function renderOrdersTable() {
+      const tbody = document.getElementById('orders-table-body');
+      const countBadge = document.getElementById('tab-orders-count');
+      if (countBadge) countBadge.textContent = currentOrders.length + currentInquiries.length;
+      if (!tbody) return;
+
+      if (!currentOrders.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">No orders recorded yet.</td></tr>`;
+        return;
+      }
+
+      const statuses = ['Confirmed', 'Packed', 'Ready for Pickup', 'In Transit', 'Dispatched', 'Delivered', 'Completed'];
+      tbody.innerHTML = currentOrders.map(ord => {
+        const cust = ord.customer || {};
+        const itemsSummary = Array.isArray(ord.items) && ord.items.length
+          ? ord.items.map(i => `${escDash(i.name)} ×${i.qty || 1}`).join(', ')
+          : 'Counter Order';
+        const total = ord.calculations?.grandTotal || 0;
+        const phoneDigits = String(cust.phone || '9494137072').replace(/\D/g, '').slice(-10);
+        const waMsg = encodeURIComponent(`Hello ${cust.name || 'Customer'}, update for order ${ord.orderId} from Sri Bhavani Automobiles: Status is "${ord.status}".`);
+
+        return `
+          <tr class="hover:bg-slate-50/70 transition">
+            <td class="py-3 px-4">
+              <div class="font-mono font-bold text-slate-900">${escDash(ord.orderId)}</div>
+              <div class="text-[10px] text-slate-400">${escDash(ord.date || '')}</div>
+            </td>
+            <td class="py-3 px-4">
+              <div class="font-bold text-slate-900">${escDash(cust.name || 'Walk-in Customer')}</div>
+              <div class="text-[11px] text-slate-500">+91 ${escDash(phoneDigits)} • ${escDash(cust.city || 'Mummidivaram')}</div>
+            </td>
+            <td class="py-3 px-4">
+              <div class="font-bold text-slate-800">${escDash(cust.bikeInfo || '2-Wheeler Spares')}</div>
+              <div class="text-[11px] text-slate-500 max-w-xs truncate" title="${itemsSummary}">${itemsSummary}</div>
+            </td>
+            <td class="py-3 px-4 text-right">
+              <div class="font-black text-slate-900">₹${Number(total).toLocaleString('en-IN')}</div>
+              <div class="text-[10px] text-emerald-600 font-bold">${escDash(ord.paymentMethod || 'COD')}</div>
+            </td>
+            <td class="py-3 px-4 text-center">
+              <select onchange="updateOrderStatusLive('${escDash(ord.orderId)}', this.value)" class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-800">
+                ${statuses.map(s => `<option value="${s}" ${ord.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                ${!statuses.includes(ord.status) ? `<option value="${escDash(ord.status)}" selected>${escDash(ord.status)}</option>` : ''}
+              </select>
+            </td>
+            <td class="py-3 px-4 text-center">
+              <a href="https://wa.me/91${phoneDigits}?text=${waMsg}" target="_blank" class="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg font-bold text-[11px] inline-flex items-center gap-1 transition">
+                <i data-lucide="message-circle" class="w-3 h-3 text-emerald-600"></i> WhatsApp
+              </a>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    async function updateOrderStatusLive(orderId, status) {
+      if (window.SbaApi && !window.SbaApi.isStaticOnly()) {
+        try {
+          const res = await window.SbaApi.updateOrderStatus(orderId, status);
+          const idx = currentOrders.findIndex(o => o.orderId === orderId);
+          if (idx !== -1 && res.order) currentOrders[idx] = res.order;
+          showToast(`Order ${orderId} updated to "${status}"`, 'success');
+          return;
+        } catch (err) {
+          showToast(err.message || 'Could not update order status', 'info');
+          return;
+        }
+      }
+      showToast(`Order ${orderId} set to ${status}`, 'success');
+    }
+
+    function renderInquiriesList() {
+      const grid = document.getElementById('inquiries-feed-grid');
+      if (!grid) return;
+      if (!currentInquiries.length) {
+        grid.innerHTML = `<div class="col-span-2 p-4 bg-slate-50 rounded-2xl border border-slate-200 text-slate-500">No new website or workshop inquiries yet. Enquiries submitted on the homepage or Contact page appear here automatically.</div>`;
+        return;
+      }
+      grid.innerHTML = currentInquiries.map(inq => `
+        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-bold text-slate-900">${escDash(inq.name)}${inq.garageName ? ' — ' + escDash(inq.garageName) : ''}</span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">${escDash(inq.inquiryId || 'INQ')}</span>
+          </div>
+          <p class="text-[11px] text-slate-500 mb-1">+91 ${escDash(inq.phone)} • ${escDash(inq.customerType || inq.type)}${inq.bikeModel ? ' • ' + escDash(inq.bikeModel) : ''}</p>
+          <p class="text-xs text-slate-700">${escDash(inq.message)}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderMechanicsGrid() {
+      const grid = document.getElementById('mechanics-cards-grid');
+      const countBadge = document.getElementById('tab-mechanics-count');
+      if (countBadge) countBadge.textContent = currentMechanics.length;
+      if (!grid) return;
+
+      if (!currentMechanics.length) {
+        grid.innerHTML = `<div class="col-span-2 p-5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-500">No partner mechanics registered yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = currentMechanics.map(m => {
+        const balanceColor = (Number(m.balanceDue) || 0) > 0 ? 'text-amber-600' : 'text-slate-900';
+        const balanceLabel = (Number(m.balanceDue) || 0) > 0 ? `₹${Number(m.balanceDue).toLocaleString('en-IN')}` : '₹0 (Clear)';
+        const waText = encodeURIComponent(`Hi ${m.ownerName}, Here is your B2B statement from Sri Bhavani Automobiles, Mummidivaram.`);
+        return `
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm">${escDash(m.garageName)}</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black">${escDash(m.status || 'Active Dealer')}</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">Mechanic: ${escDash(m.ownerName)} • ${escDash(m.location)} (+91 ${escDash(m.phone)})</p>
+            <div class="grid grid-cols-3 gap-2 bg-white p-3 rounded-xl border border-slate-200 text-center mb-3">
+              <div>
+                <span class="text-[10px] text-slate-400 block uppercase">Monthly Parts</span>
+                <span class="font-black text-slate-900">₹${Number(m.monthlyPartsSpend || 0).toLocaleString('en-IN')}</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-400 block uppercase">Margin</span>
+                <span class="font-black text-emerald-600">${escDash(m.discountTier)}</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-400 block uppercase">Balance</span>
+                <span class="font-black ${balanceColor}">${balanceLabel}</span>
+              </div>
+            </div>
+            <a href="https://wa.me/91${escDash(m.phone)}?text=${waText}" target="_blank" class="w-full py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-600"></i> Send WhatsApp Statement
+            </a>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function openAddMechanicModal() {
+      document.getElementById('add-mechanic-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeAddMechanicModal() {
+      document.getElementById('add-mechanic-modal').classList.add('hidden');
+    }
+
+    async function handleNewMechanicSubmit(e) {
+      e.preventDefault();
+      const garageName = document.getElementById('new-mech-garage').value.trim();
+      const ownerName = document.getElementById('new-mech-owner').value.trim();
+      const phone = document.getElementById('new-mech-phone').value.trim();
+      const location = document.getElementById('new-mech-location').value.trim() || 'Mummidivaram';
+      const discountTier = document.getElementById('new-mech-tier').value;
+
+      try {
+        if (window.SbaApi && !window.SbaApi.isStaticOnly()) {
+          const res = await window.SbaApi.createMechanic({ garageName, ownerName, phone, location, discountTier });
+          if (res.mechanic) currentMechanics.unshift(res.mechanic);
+        } else {
+          currentMechanics.unshift({ id: 'mech-' + Date.now(), garageName, ownerName, phone, location, discountTier, monthlyPartsSpend: 0, balanceDue: 0, status: 'Active Dealer' });
+        }
+        e.target.reset();
+        closeAddMechanicModal();
+        renderMechanicsGrid();
+        showToast(`Registered ${garageName} in partner ledger!`, 'success');
+      } catch (err) {
+        showToast(err.message || 'Could not register mechanic account', 'info');
       }
     }
 
@@ -904,39 +1051,54 @@
       document.getElementById('add-product-modal').classList.add('hidden');
     }
 
-    function handleNewProductSubmit(e) {
+    async function handleNewProductSubmit(e) {
       e.preventDefault();
       const name = document.getElementById('new-part-name').value.trim();
       const brand = document.getElementById('new-part-brand').value;
       const category = document.getElementById('new-part-category').value;
-      const models = document.getElementById('new-part-models').value.split(',').map(m => m.trim());
+      const models = document.getElementById('new-part-models').value.split(',').map(m => m.trim()).filter(Boolean);
       const oemNumber = document.getElementById('new-part-oem').value.trim() || 'OEM-' + Date.now().toString().slice(-6);
       const price = Number(document.getElementById('new-part-price').value) || 0;
       const mrp = Number(document.getElementById('new-part-mrp').value) || price;
       const stock = Number(document.getElementById('new-part-stock').value) || 0;
 
-      const newPart = {
-        id: 'sba-custom-' + Date.now(),
+      const payload = {
         name,
         brand,
         category,
-        compatibleModels: models,
+        compatibleModels: models.length ? models : ['All Bikes'],
         oemNumber,
         price,
         mrp,
         stock,
-        rating: 5.0,
-        reviewsCount: 1,
-        image: 'images/logo.png',
-        description: `${name} authentic spare part for ${models.join(', ')}. Sourced by Sri Bhavani Automobiles Mummidivaram.`
+        image: 'images/logo.png'
       };
 
-      currentProducts.unshift(newPart);
-      closeAddProductModal();
-      renderDashboardKPIs();
-      filterInventory();
-      renderAnalytics();
-      showToast(`Added "${name}" successfully!`, 'success');
+      try {
+        let savedPart;
+        if (window.SbaApi && !window.SbaApi.isStaticOnly()) {
+          const res = await window.SbaApi.addProduct(payload);
+          savedPart = res.product;
+        } else {
+          savedPart = {
+            ...payload,
+            id: 'sba-custom-' + Date.now(),
+            rating: 5.0,
+            reviewsCount: 1,
+            description: `${name} authentic spare part for ${payload.compatibleModels.join(', ')}.`
+          };
+        }
+
+        currentProducts.unshift(savedPart);
+        e.target.reset();
+        closeAddProductModal();
+        renderDashboardKPIs();
+        filterInventory();
+        renderAnalytics();
+        showToast(`Saved "${name}" to backend catalog!`, 'success');
+      } catch (err) {
+        showToast(err.message || 'Failed to add spare part', 'info');
+      }
     }
 
     function exportToCSV() {
@@ -977,11 +1139,9 @@
       window.open(`https://wa.me/919494137072?text=${text}`, '_blank');
     }
 
-    function refreshDashboardData() {
-      renderDashboardKPIs();
-      filterInventory();
-      renderAnalytics();
-      showToast('Dashboard metrics refreshed live!', 'info');
+    async function refreshDashboardData() {
+      await loadDashboardFromBackend();
+      showToast('Dashboard metrics synced with backend!', 'info');
     }
 
     function showToast(message, type = 'info') {

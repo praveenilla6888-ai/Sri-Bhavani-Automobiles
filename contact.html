@@ -273,26 +273,64 @@
     </div>
   </footer>
 
+  <script src="js/api-client.js"></script>
   <script>
     if (window.lucide) {
       window.lucide.createIcons();
     }
 
-    function handleContactFormSubmit(e) {
+    async function handleContactFormSubmit(e) {
       e.preventDefault();
+      const form = e.target;
+      const submitBtn = form.querySelector('button[type="submit"]');
       const name = document.getElementById('contact-name').value.trim();
       const phone = document.getElementById('contact-phone').value.trim();
       const bike = document.getElementById('contact-bike').value.trim();
       const type = document.getElementById('contact-type').value;
       const msg = document.getElementById('contact-message').value.trim();
 
-      const text = `*SRI BHAVANI AUTOMOBILES - SPARES ENQUIRY*\n\n` +
+      let savedInquiry = null;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+      }
+
+      try {
+        if (window.SbaApi && !window.SbaApi.isStaticOnly()) {
+          const res = await window.SbaApi.submitInquiry({
+            type: 'contact',
+            customerType: type,
+            name,
+            phone,
+            bikeModel: bike,
+            message: msg
+          });
+          savedInquiry = res.inquiry;
+        }
+      } catch (err) {
+        console.warn('Inquiry API fallback:', err.message);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+
+      let statusBanner = document.getElementById('contact-submit-banner');
+      if (!statusBanner) {
+        statusBanner = document.createElement('div');
+        statusBanner.id = 'contact-submit-banner';
+        form.parentNode.insertBefore(statusBanner, form);
+      }
+
+      const refText = savedInquiry ? ` (Ref: ${savedInquiry.inquiryId})` : '';
+      statusBanner.className = 'mb-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-semibold';
+      statusBanner.innerHTML = `Enquiry received${refText}! Redirecting you to WhatsApp for fast quote &amp; fitment confirmation.`;
+
+      const text = `*SRI BHAVANI AUTOMOBILES - SPARES ENQUIRY${savedInquiry ? ' #' + savedInquiry.inquiryId : ''}*\n\n` +
         `Name: ${name}\n` +
         `Phone: ${phone}\n` +
         `Customer Type: ${type}\n` +
         `Bike Model: ${bike || 'Not specified'}\n\n` +
         `*Required Parts / Details:*\n${msg}`;
 
+      form.reset();
       window.open(`https://wa.me/919494137072?text=${encodeURIComponent(text)}`, '_blank');
     }
   </script>

@@ -39,7 +39,22 @@ document.addEventListener('DOMContentLoaded', () => {
   initCountdownTimer();
   init3DTilt();
   initScrollReveal();
+  syncCatalogFromBackend();
 });
+
+async function syncCatalogFromBackend() {
+  if (!window.SbaApi || window.SbaApi.isStaticOnly()) return;
+  try {
+    const data = await window.SbaApi.getProducts();
+    if (Array.isArray(data.products) && data.products.length > 0) {
+      state.products = data.products;
+      filterProducts();
+      setupCategoryChips();
+    }
+  } catch (err) {
+    console.warn('Running with bundled catalog fallback:', err.message);
+  }
+}
 
 // Render or Re-render Lucide Icons safely
 function initLucideIcons() {
@@ -1237,7 +1252,7 @@ function closeCheckoutModal() {
   document.body.classList.remove('overflow-hidden');
 }
 
-function handleCheckoutSubmit(e) {
+async function handleCheckoutSubmit(e) {
   e.preventDefault();
 
   const name = document.getElementById('cust-name').value.trim();
@@ -1253,18 +1268,40 @@ function handleCheckoutSubmit(e) {
     return;
   }
 
-  const orderId = 'SBA-' + Math.floor(100000 + Math.random() * 900000);
-  const calculations = getCartCalculations();
+  const submitBtn = e.target.querySelector('button[type="submit"]');
+  if (submitBtn) submitBtn.disabled = true;
 
-  const orderData = {
-    orderId,
-    date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
-    customer: { name, phone, address, city, pincode, bikeInfo },
-    items: [...state.cart],
-    paymentMethod,
-    calculations,
-    status: 'Order Confirmed - Packaging in Progress'
-  };
+  let orderData = null;
+
+  try {
+    if (window.SbaApi && !window.SbaApi.isStaticOnly()) {
+      const res = await window.SbaApi.createOrder({
+        customer: { name, phone, address, city, pincode, bikeInfo },
+        items: state.cart.map(item => ({ id: item.id, qty: item.qty || 1 })),
+        paymentMethod,
+        couponCode: state.activeCoupon ? state.activeCoupon.code : ''
+      });
+      orderData = res.order;
+      syncCatalogFromBackend();
+    } else {
+      const orderId = 'SBA-' + Math.floor(100000 + Math.random() * 900000);
+      orderData = {
+        orderId,
+        date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+        customer: { name, phone, address, city, pincode, bikeInfo },
+        items: [...state.cart],
+        paymentMethod,
+        calculations: getCartCalculations(),
+        status: 'Order Confirmed - Packaging in Progress'
+      };
+    }
+  } catch (err) {
+    showToast(err.message || 'Could not place order. Please check your details.', 'warning');
+    if (submitBtn) submitBtn.disabled = false;
+    return;
+  }
+
+  if (submitBtn) submitBtn.disabled = false;
 
   // Save last completed order
   state.lastCompletedOrder = orderData;
@@ -1377,55 +1414,80 @@ function closeTrackOrderModal() {
   document.body.classList.remove('overflow-hidden');
 }
 
-function handleTrackOrderSubmit(e) {
+async function handleTrackOrderSubmit(e) {
   if (e) e.preventDefault();
   const input = document.getElementById('track-order-input');
   const resultContainer = document.getElementById('track-order-result');
 
   if (!input || !resultContainer) return;
 
-  const orderId = input.value.trim().toUpperCase();
-  if (!orderId) {
+  const ref = input.value.trim();
+  if (!ref) {
     showToast('Please enter your Order ID or registered Mobile Number', 'warning');
     return;
   }
 
-  // Simulated live tracking data
   resultContainer.classList.remove('hidden');
+  resultContainer.innerHTML = `<div class="mt-4 p-4 bg-slate-50 border border-slate-200 rounded-2xl text-xs text-slate-500">Checking order ${escapeHtml(ref.toUpperCase())}...</div>`;
+
+  let order = null;
+  try {
+    if (window.SbaApi && !window.SbaApi.isStaticOnly()) {
+      const data = await window.SbaApi.trackOrder(ref);
+      order = data.order;
+    } else {
+      const saved = JSON.parse(localStorage.getItem('sba_last_order') || 'null');
+      if (saved && (saved.orderId.toUpperCase() === ref.toUpperCase() || (saved.customer && saved.customer.phone.includes(ref)))) {
+        order = saved;
+      } else {
+        order = { orderId: ref.toUpperCase(), status: 'In Transit', courierRef: 'DTDC-88492018', items: [] };
+      }
+    }
+  } catch (err) {
+    resultContainer.innerHTML = `
+      <div class="mt-4 p-4 bg-red-50 border border-red-200 rounded-2xl text-left text-xs text-red-800">
+        <p class="font-bold mb-1">Order Not Found</p>
+        <p>${escapeHtml(err.message)}. Sample Order IDs: <span class="font-mono font-bold">SBA-ORD-2026-9042</span> or <span class="font-mono font-bold">SBA-582914</span>.</p>
+      </div>
+    `;
+    return;
+  }
+
+  const steps = Array.isArray(order.timeline) && order.timeline.length ? order.timeline : [
+    { title: 'Order Verified & Confirmed', detail: 'Sri Bhavani Automobiles Main Store', time: order.date || '', state: 'done' },
+    { title: 'Quality Tested & Packed', detail: '100% genuine seal applied by technician', time: '', state: 'done' },
+    { title: 'Dispatched via Express Courier', detail: `AWB #${order.courierRef || 'DTDC-88492018'} | Expected Delivery: 24-48 Hours`, time: '', state: 'active' }
+  ];
+
   resultContainer.innerHTML = `
     <div class="mt-4 p-5 bg-slate-50 border border-slate-200 rounded-2xl text-left">
       <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
         <div>
           <span class="text-xs text-slate-500">Tracking Reference:</span>
-          <h4 class="font-mono font-bold text-slate-900">${orderId}</h4>
+          <h4 class="font-mono font-bold text-slate-900">${escapeHtml(order.orderId)}</h4>
+          ${order.customer ? `<p class="text-[11px] text-slate-500">${escapeHtml(order.customer.name)} • ${escapeHtml(order.customer.city || '')}</p>` : ''}
         </div>
         <span class="bg-emerald-100 text-emerald-800 text-xs px-2.5 py-1 rounded-full font-bold flex items-center gap-1">
-          <i data-lucide="truck" class="w-3.5 h-3.5"></i> In Transit
+          <i data-lucide="truck" class="w-3.5 h-3.5"></i> ${escapeHtml(order.status)}
         </span>
       </div>
 
       <!-- Timeline Steps -->
       <div class="relative pl-6 space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-emerald-500">
-        <div class="relative">
-          <span class="absolute -left-6 top-0 w-4 h-4 rounded-full bg-emerald-600 border-2 border-white ring-2 ring-emerald-200"></span>
-          <h5 class="text-xs font-bold text-slate-900">Order Verified & Confirmed</h5>
-          <p class="text-[11px] text-slate-500">Sri Bhavani Automobiles Main Store</p>
-        </div>
-        <div class="relative">
-          <span class="absolute -left-6 top-0 w-4 h-4 rounded-full bg-emerald-600 border-2 border-white ring-2 ring-emerald-200"></span>
-          <h5 class="text-xs font-bold text-slate-900">Quality Tested & Packed</h5>
-          <p class="text-[11px] text-slate-500">100% genuine seal applied by technician</p>
-        </div>
-        <div class="relative">
-          <span class="absolute -left-6 top-0 w-4 h-4 rounded-full bg-emerald-600 border-2 border-white ring-2 ring-emerald-200"></span>
-          <h5 class="text-xs font-bold text-slate-900">Dispatched via Express Courier</h5>
-          <p class="text-[11px] text-slate-500">AWB #DTDC-88492018 | Expected Delivery: 24-48 Hours</p>
-        </div>
-        <div class="relative opacity-60">
-          <span class="absolute -left-6 top-0 w-4 h-4 rounded-full bg-slate-300 border-2 border-white ring-2 ring-slate-200"></span>
-          <h5 class="text-xs font-bold text-slate-600">Out for Delivery to Your Doorstep</h5>
-          <p class="text-[11px] text-slate-400">Driver will contact before arrival</p>
-        </div>
+        ${steps.map(step => {
+          const dotClass = step.state === 'done'
+            ? 'bg-emerald-600 ring-emerald-200'
+            : step.state === 'active'
+              ? 'bg-amber-500 ring-amber-200'
+              : 'bg-slate-300 ring-slate-200';
+          return `
+            <div class="relative ${step.state === 'pending' ? 'opacity-60' : ''}">
+              <span class="absolute -left-6 top-0 w-4 h-4 rounded-full ${dotClass} border-2 border-white ring-2"></span>
+              <h5 class="text-xs font-bold text-slate-900">${escapeHtml(step.title)}</h5>
+              <p class="text-[11px] text-slate-500">${escapeHtml(step.detail)}</p>
+            </div>
+          `;
+        }).join('')}
       </div>
     </div>
   `;
@@ -1437,12 +1499,29 @@ function handleTrackOrderSubmit(e) {
 // MECHANIC / B2B WORKSHOP ENQUIRY
 // ----------------------------------------------------
 
-function handleWorkshopEnquiry(e) {
+async function handleWorkshopEnquiry(e) {
   if (e) e.preventDefault();
-  const name = document.getElementById('b2b-name')?.value || '';
-  const garage = document.getElementById('b2b-garage')?.value || '';
-  const phone = document.getElementById('b2b-phone')?.value || '';
-  const city = document.getElementById('b2b-city')?.value || '';
+  const name = (document.getElementById('b2b-name')?.value || '').trim();
+  const garage = (document.getElementById('b2b-garage')?.value || '').trim();
+  const phone = (document.getElementById('b2b-phone')?.value || '').trim();
+  const city = (document.getElementById('b2b-city')?.value || '').trim();
+
+  try {
+    if (window.SbaApi && !window.SbaApi.isStaticOnly()) {
+      const res = await window.SbaApi.submitInquiry({
+        type: 'workshop_b2b',
+        customerType: 'Garage / Workshop Mechanic',
+        name,
+        garageName: garage,
+        phone,
+        city,
+        message: 'Requested wholesale dealer pricing & rate chart'
+      });
+      showToast(`Workshop inquiry #${res.inquiry.inquiryId} saved!`, 'success');
+    }
+  } catch (err) {
+    console.warn('Workshop inquiry API error:', err.message);
+  }
 
   const msg = `*SRI BHAVANI AUTOMOBILES - GARAGE / WORKSHOP B2B INQUIRY*\n\n` +
     `Mechanic / Owner: ${name}\n` +
@@ -1451,6 +1530,7 @@ function handleWorkshopEnquiry(e) {
     `City: ${city}\n\n` +
     `I am interested in bulk wholesale discount prices for 2-wheeler genuine spare parts. Please share mechanic rate chart and terms.`;
 
+  if (e && e.target && typeof e.target.reset === 'function') e.target.reset();
   window.open(`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
 }
 

@@ -1,0 +1,15 @@
+{
+  "name": "sri-bhavani-automobiles",
+  "version": "1.0.0",
+  "description": "Sri Bhavani Automobiles — Full-stack 2-Wheeler Genuine Spares Storefront, Order Management, Tracking & Inventory Backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/backend.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "Sri Bhavani Automobiles, Mummidivaram",
+  "license": "ISC"
+}

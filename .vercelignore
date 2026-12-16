@@ -1,5 +1,7 @@
 serve.ps1
 start-server.bat
+tests/
+data/
 *.zip
 *.log
 .git/
