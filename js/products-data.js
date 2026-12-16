@@ -17,7 +17,7 @@ const PRODUCTS_DATA = [
     stock: 24,
     badge: "Best Seller",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-eng-001.jpg",
     description: "Original Hero MotoCorp OEM cylinder piston assembly kit. Includes bore cylinder, piston, piston rings, gudgeon pin, and circlips for optimal compression and engine longevity.",
     specs: {
       "Displacement": "97.2 cc",
@@ -41,7 +41,7 @@ const PRODUCTS_DATA = [
     stock: 18,
     badge: "OEM Quality",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-eng-002.jpg",
     description: "Heavy-duty clutch friction plates engineered specifically for UCE and J-Series Royal Enfield 350cc engines. Delivers smooth gear shifts, zero clutch slippage, and high thermal resistance.",
     specs: {
       "No. of Plates": "5 Friction Plates",
@@ -64,7 +64,7 @@ const PRODUCTS_DATA = [
     stock: 35,
     badge: "Hot Deal",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-eng-003.jpg",
     description: "Precision-machined inlet and exhaust engine valve set by Shriram / Bajaj Genuine. Built to endure extreme combustion temperatures and ensure perfect cylinder sealing.",
     specs: {
       "Valve Type": "Bi-metallic Hardened Stem",
@@ -87,7 +87,7 @@ const PRODUCTS_DATA = [
     stock: 15,
     badge: "Top Pick",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-eng-004.jpg",
     description: "Complete front variator drive face assembly with high-precision roller weights. Eliminates scooter shuddering during initial acceleration and restores pickup.",
     specs: {
       "Kit Components": "Drive Face, Movable Face, 6 Roller Weights, Ramp Plate",
@@ -111,7 +111,7 @@ const PRODUCTS_DATA = [
     stock: 40,
     badge: "Performance",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-brk-001.jpg",
     description: "High-friction sintered metallic disc brake pads for aggressive bite, zero fade even in wet rains, and extended disc rotor protection.",
     specs: {
       "Type": "Semi-metallic Sintered Compound",
@@ -134,7 +134,7 @@ const PRODUCTS_DATA = [
     stock: 22,
     badge: "Popular",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-brk-002.jpg",
     description: "Original TVS Genuine rear disc brake pads with noise-reduction shims. Offers smooth, progressive stopping power without squeaks.",
     specs: {
       "Compound": "Non-asbestos Organic",
@@ -156,7 +156,7 @@ const PRODUCTS_DATA = [
     stock: 80,
     badge: "Best Seller",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-brk-003.jpg",
     description: "Original asbestos-free drum brake shoes with heavy-duty return springs. Delivers predictable braking feel and high wear life.",
     specs: {
       "Drum Diameter": "130 mm",
@@ -180,7 +180,7 @@ const PRODUCTS_DATA = [
     stock: 25,
     badge: "Heavy Duty",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-chn-001.jpg",
     description: "Premium gold-brass coated drive chain and hardened steel sprockets from Rolon. Engineered to prevent rust and give up to 30,000+ km service life.",
     specs: {
       "Chain Pitch": "428H Heavy Duty",
@@ -204,7 +204,7 @@ const PRODUCTS_DATA = [
     stock: 14,
     badge: "Racing Grade",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-chn-002.jpg",
     description: "Ultra-low friction sealed X-Ring drive chain kit. Retains internal lubrication, reduces rolling power loss, and extends chain life under high revs.",
     specs: {
       "Chain Type": "428 Sealed X-Ring",
@@ -227,7 +227,7 @@ const PRODUCTS_DATA = [
     stock: 60,
     badge: "Value Pack",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-chn-003.jpg",
     description: "The most trusted chain sprocket kit for everyday commuters. High tensile links, factory pre-stretched for minimal initial slack.",
     specs: {
       "Chain": "428 - 108 Links",
@@ -252,7 +252,7 @@ const PRODUCTS_DATA = [
     stock: 30,
     badge: "Hot Deal",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-ele-001.jpg",
     description: "Plug-and-play H4 LED bulb with focused cut-off line. Produces 300% more illumination than halogen without blinding oncoming traffic. Built-in active fan cooling.",
     specs: {
       "Socket": "HS1 / H4 P43t",
@@ -276,7 +276,7 @@ const PRODUCTS_DATA = [
     stock: 45,
     badge: "Performance",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-ele-002.jpg",
     description: "0.6mm ultra-fine laser welded Iridium center tip. Provides faster throttle response, cleaner combustion, improved fuel mileage, and instant cold starts.",
     specs: {
       "Electrode Material": "Pure Iridium",
@@ -299,7 +299,7 @@ const PRODUCTS_DATA = [
     stock: 20,
     badge: "48M Warranty",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-ele-003.jpg",
     description: "India's highest rated motorcycle battery with Valve Regulated Lead Acid technology. Factory activated, zero acid spillage, with 48 months warranty.",
     specs: {
       "Capacity": "5 Ah",
@@ -324,7 +324,7 @@ const PRODUCTS_DATA = [
     stock: 16,
     badge: "Top Seller",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-tyr-001.jpg",
     description: "Specially directional center-grooved front tyre providing unmatched wet grip, high straight-line braking stability, and long highway tread life.",
     specs: {
       "Size": "90/90 - 17 M/C 49P",
@@ -348,7 +348,7 @@ const PRODUCTS_DATA = [
     stock: 35,
     badge: "High Mileage",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-tyr-002.jpg",
     description: "Engineered with high rubber content and deep tread blocks to give exceptional mileage and puncture resistance for city commuting.",
     specs: {
       "Size": "90/100 - 10 53J",
@@ -371,7 +371,7 @@ const PRODUCTS_DATA = [
     stock: 19,
     badge: "All-Terrain",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-tyr-003.jpg",
     description: "Dual-purpose tread pattern with extra shoulder sipes for great traction on both paved roads and unpaved gravel surfaces.",
     specs: {
       "Size": "110/90 - 10 61J",
@@ -395,7 +395,7 @@ const PRODUCTS_DATA = [
     stock: 75,
     badge: "Essential",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-cbl-001.jpg",
     description: "Teflon-lined inner cable wire for feather-light clutch lever feel and high tensile strength to prevent sudden snapping.",
     specs: {
       "Lining": "Low Friction PTFE Teflon",
@@ -417,7 +417,7 @@ const PRODUCTS_DATA = [
     stock: 40,
     badge: "OEM Genuine",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-cbl-002.png",
     description: "Genuine push-pull dual throttle cable set ensuring crisp throttle snapback and zero sticking.",
     specs: {
       "Type": "Dual Throttle (Pull + Push)",
@@ -440,7 +440,7 @@ const PRODUCTS_DATA = [
     stock: 28,
     badge: "Trending",
     isGenuine: false,
-    image: "https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-acc-001.jpg",
     description: "Heavy CNC die-cast aluminium headlight grill guard set with powder-coated matte black finish. Protects glass headlight lens from highway flying stones.",
     specs: {
       "Material": "Heavy Die-Cast Cast Iron & Aluminium",
@@ -463,7 +463,7 @@ const PRODUCTS_DATA = [
     stock: 25,
     badge: "15% Off",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-acc-002.jpg",
     description: "DOT & ISI certified aerodynamic motorcycle helmet with anti-scratch quick-release visor, breathable multi-density EPS padding, and dynamic ventilation channels.",
     specs: {
       "Safety Certification": "ISI (IS 4151) Certified",
@@ -486,7 +486,7 @@ const PRODUCTS_DATA = [
     stock: 50,
     badge: "Hot Deal",
     isGenuine: false,
-    image: "https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-acc-003.jpg",
     description: "360-degree rotatable claw mount made from aero-grade aluminium with anti-vibration silicon dampers. Integrated QuickCharge 3.0 USB port with waterproof cap.",
     specs: {
       "Phone Fit": "Screen sizes 4.7 to 7.0 inches",
@@ -511,7 +511,7 @@ const PRODUCTS_DATA = [
     stock: 45,
     badge: "OEM Quality",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-sus-001.jpg",
     description: "Double-lip oil seals manufactured by Endurance (OEM supplier to Bajaj and TVS). Prevents fork oil leakage and protects front suspension inner tubes from grit.",
     specs: {
       "Seal Type": "Dual-lip Nitrile Rubber with Stainless Garter Spring",
@@ -533,7 +533,7 @@ const PRODUCTS_DATA = [
     stock: 12,
     badge: "Heavy Duty",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-sus-002.jpg",
     description: "5-step adjustable rear shock absorbers by Gabriel. Provides plush ride comfort even on potholed rural roads with heavy load capacity.",
     specs: {
       "Adjustment": "5-step Preload Cam Adjuster",
@@ -557,7 +557,7 @@ const PRODUCTS_DATA = [
     stock: 36,
     badge: "100% Synthetic",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-lub-001.jpg",
     description: "Ester core technology 100% synthetic racing motorcycle engine oil. Extreme shear resistance, lower engine heat, and silky smooth gear shifts.",
     specs: {
       "Grade": "10W-50 API SN / JASO MA2",
@@ -580,7 +580,7 @@ const PRODUCTS_DATA = [
     stock: 90,
     badge: "Top Seller",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-lub-002.jpg",
     description: "Features Actibond molecules that cling to engine parts during shut-off, providing continuous 3-stage protection during start-up, warm-up, and running.",
     specs: {
       "Grade": "20W-40 API SL / JASO MA2",
@@ -602,7 +602,7 @@ const PRODUCTS_DATA = [
     stock: 24,
     badge: "Combo Offer",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-lub-003.jpg",
     description: "Complete professional chain care combo. C1 Chain Clean dissolves all road grime and old grease; C2 Chain Lube leaves a tacky, non-fling water-repellent barrier.",
     specs: {
       "Pack Contents": "1x Motul C1 Clean (400ml) + 1x Motul C2 Lube (400ml) + Free Chain Grunge Brush",
@@ -625,7 +625,7 @@ const PRODUCTS_DATA = [
     stock: 28,
     badge: "OEM Genuine",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-eng-005.jpg",
     description: "Original Honda 2Wheelers 4-plate clutch friction kit engineered for smooth commuter gear transitions, high pickup, and long mileage life.",
     specs: {
       "Plates Included": "4 Friction Plates + 3 Pressure Steel Plates",
@@ -647,7 +647,7 @@ const PRODUCTS_DATA = [
     stock: 20,
     badge: "Silent Drive",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-eng-006.jpg",
     description: "Complete silent cam timing chain, auto tensioner, and chain guide pad kit. Eliminates engine tappet rattle and ensures accurate valve timing.",
     specs: {
       "Kit Includes": "Cam Chain, Auto Tensioner, 2 Nylon Guides",
@@ -669,7 +669,7 @@ const PRODUCTS_DATA = [
     stock: 9,
     badge: "OEM Quality",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-eng-007.jpg",
     description: "Genuine Suzuki SEP (Suzuki Eco Performance) 124cc cylinder block assembly with precision-fitted piston, rings, and wrist pin for smoking or low-compression scooters.",
     specs: {
       "Displacement": "124 cc",
@@ -691,7 +691,7 @@ const PRODUCTS_DATA = [
     stock: 32,
     badge: "Service Kit",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-eng-008.jpg",
     description: "All-in-one KTM periodic service kit featuring high-flow air filter element, Mahle genuine oil filter cartridge, O-ring seal, and magnetic drain strainer mesh.",
     specs: {
       "Filter Media": "Pleated Micro-Fiber Synthetic",
@@ -713,7 +713,7 @@ const PRODUCTS_DATA = [
     stock: 44,
     badge: "Best Seller",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-eng-009.jpg",
     description: "Genuine Royal Enfield J-Series maintenance filter pack. Keeps your 349cc engine breathing dust-free air and ensures clean oil circulation.",
     specs: {
       "Engine": "349cc J-Series Single Cylinder",
@@ -735,7 +735,7 @@ const PRODUCTS_DATA = [
     stock: 11,
     badge: "Heavy Duty",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-eng-010.jpg",
     description: "Complete slip-assist clutch friction and pressure plate assembly designed for high-torque liquid-cooled Bajaj motorcycles.",
     specs: {
       "Torque Rating": "Up to 35 Nm",
@@ -759,7 +759,7 @@ const PRODUCTS_DATA = [
     stock: 26,
     badge: "Combo Offer",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-brk-004.jpg",
     description: "Genuine ByBre (Brembo India) front and rear organic-ceramic disc brake pad combo for Royal Enfield Dual-Channel ABS motorcycles.",
     specs: {
       "Manufacturer": "ByBre (Brembo Group)",
@@ -781,7 +781,7 @@ const PRODUCTS_DATA = [
     stock: 14,
     badge: "OEM Quality",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-brk-005.jpg",
     description: "Precision-ground stainless steel petal front brake disc rotor with cross-drilled cooling vents for warp-free high-speed braking.",
     specs: {
       "Outer Diameter": "260 mm",
@@ -803,7 +803,7 @@ const PRODUCTS_DATA = [
     stock: 34,
     badge: "Popular",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-brk-006.jpg",
     description: "Original Nissin-spec brake pads for Suzuki scooters and motorcycles. Smooth modulation in heavy city traffic with minimal rotor wear.",
     specs: {
       "Caliper Spec": "Nissin 2-Piston",
@@ -824,7 +824,7 @@ const PRODUCTS_DATA = [
     stock: 30,
     badge: "Genuine",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-brk-007.jpg",
     description: "Genuine Hero OEM front disc pads engineered for wet trails and daily highway commuting.",
     specs: {
       "Position": "Front Wheel Disc",
@@ -847,7 +847,7 @@ const PRODUCTS_DATA = [
     stock: 16,
     badge: "Heavy Duty",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-chn-004.jpg",
     description: "520-pitch heavy-duty sealed O-Ring drive chain with 15T front & 42T rear hardened sprockets designed for high-torque 350cc thumpers.",
     specs: {
       "Pitch": "520 O-Ring Sealed",
@@ -869,7 +869,7 @@ const PRODUCTS_DATA = [
     stock: 12,
     badge: "Racing Grade",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-chn-005.jpg",
     description: "High-tensile brass plated 520 ORH chain kit for aggressive acceleration and zero stretch on KTM Duke and RC series.",
     specs: {
       "Chain Pitch": "520 Sealed Brass O-Ring",
@@ -891,7 +891,7 @@ const PRODUCTS_DATA = [
     stock: 22,
     badge: "OEM Genuine",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-chn-006.jpg",
     description: "Original TVS racing-tuned chain & sprocket set delivering crisp throttle delivery and quiet chain travel.",
     specs: {
       "Chain Spec": "428H O-Ring 130 Links",
@@ -914,7 +914,7 @@ const PRODUCTS_DATA = [
     stock: 38,
     badge: "OEM Quality",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-ele-004.jpg",
     description: "Original Hero Regulator-Rectifier (RR Unit) + HT Ignition Coil pack. Protects your battery from overcharging and prevents headlight flickering.",
     specs: {
       "Output Voltage": "14.2V Regulated DC",
@@ -936,7 +936,7 @@ const PRODUCTS_DATA = [
     stock: 28,
     badge: "48M Warranty",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-ele-005.png",
     description: "High-cranking power VRLA sealed battery ideal for self-start scooters and 100cc-125cc commuter bikes. Zero maintenance required.",
     specs: {
       "Voltage / Capacity": "12V / 4Ah",
@@ -958,7 +958,7 @@ const PRODUCTS_DATA = [
     stock: 15,
     badge: "OEM Genuine",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-ele-006.jpg",
     description: "12-pole copper-wound stator coil with integrated pick-up pulsar sensor coil. Restores battery charging and strong spark ignition.",
     specs: {
       "Winding": "100% Pure Copper Enamel Wire",
@@ -979,7 +979,7 @@ const PRODUCTS_DATA = [
     stock: 24,
     badge: "Genuine",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-ele-007.jpg",
     description: "Genuine TVS wheel speed hall sensor and heavy-duty starter solenoid relay for instant self-start and accurate odometer reading.",
     specs: {
       "Kit Includes": "Speed Sensor + Starter Relay Solenoid",
@@ -1002,7 +1002,7 @@ const PRODUCTS_DATA = [
     stock: 14,
     badge: "Best Seller",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-tyr-004.jpg",
     description: "Wide-profile rear tubeless tyre designed for confident cornering lean angles, quick water drainage, and superior highway stability.",
     specs: {
       "Size": "120/80 - 17 M/C 61P",
@@ -1024,7 +1024,7 @@ const PRODUCTS_DATA = [
     stock: 8,
     badge: "Racing Grade",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-tyr-005.jpg",
     description: "Sports radial compound with progressive lateral grooves inspired by MotoGP wet tyres. Exceptional wet & dry cornering grip.",
     specs: {
       "Size": "140/70 - 17 66S",
@@ -1046,7 +1046,7 @@ const PRODUCTS_DATA = [
     stock: 10,
     badge: "Cruiser Spec",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-tyr-006.png",
     description: "Heavy cruiser tread block tyre engineered for Royal Enfield 350cc rear wheels. Absorbs bad tarmac shocks and gives steady straight-line tracking.",
     specs: {
       "Size": "120/80 - 18 62P",
@@ -1070,7 +1070,7 @@ const PRODUCTS_DATA = [
     stock: 32,
     badge: "Touring Must-Have",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-cbl-003.jpg",
     description: "Genuine heavy-gauge nylon-lined clutch and accelerator cable kit. Essential touring spare kit for every Royal Enfield rider.",
     specs: {
       "Includes": "1 Clutch Cable + 1 Throttle Cable",
@@ -1091,7 +1091,7 @@ const PRODUCTS_DATA = [
     stock: 42,
     badge: "OEM Genuine",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-cbl-004.jpg",
     description: "Original Honda Combi-Brake System (CBS) front and rear brake cable pair with factory equalizer adjustment ends.",
     specs: {
       "System": "Honda CBS (Combi Brake)",
@@ -1112,7 +1112,7 @@ const PRODUCTS_DATA = [
     stock: 29,
     badge: "Feather Pull",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-cbl-005.jpg",
     description: "Genuine Yamaha PTFE-sleeved clutch cable designed for slipper-clutch smoothness and high-RPM aggressive shifting.",
     specs: {
       "Coating": "Pre-Lubricated PTFE Sleeve",
@@ -1135,7 +1135,7 @@ const PRODUCTS_DATA = [
     stock: 9,
     badge: "Nitrox Charged",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-sus-003.jpg",
     description: "High-pressure nitrogen gas-charged hydraulic rear monoshock absorber with 7-step preload adjustment for sporty handling and pillion comfort.",
     specs: {
       "Damping": "Gas-Charged Hydraulic Monotube",
@@ -1157,7 +1157,7 @@ const PRODUCTS_DATA = [
     stock: 10,
     badge: "OEM Complete Pair",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-sus-004.jpg",
     description: "Complete factory-filled telescopic front fork damper legs ready for bolt-on replacement on Activa 6G and 125 scooters.",
     specs: {
       "Type": "Telescopic Hydraulic Fork",
@@ -1180,7 +1180,7 @@ const PRODUCTS_DATA = [
     stock: 22,
     badge: "Rust Proof 304",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-acc-004.jpg",
     description: "Heavy-gauge rust-free 304 stainless steel 360 perimeter guard kit protecting your scooter's front mudguard, side panels, and tail from parking scratches.",
     specs: {
       "Material": "304 Grade Polished Stainless Steel",
@@ -1201,7 +1201,7 @@ const PRODUCTS_DATA = [
     stock: 15,
     badge: "Best Seller",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-acc-005.jpg",
     description: "32mm thick seamless steel pipe Airfly crash guard with dual slider pads. Protects engine casing, fuel tank, and rider legs in accidental falls.",
     specs: {
       "Pipe Diameter": "32 mm Heavy Duty Seamless Steel",
@@ -1225,7 +1225,7 @@ const PRODUCTS_DATA = [
     stock: 65,
     badge: "Scooter Service Combo",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-lub-004.jpg",
     description: "Official Honda JASO MB low-friction 10W-30 automatic scooter engine oil paired with 120ml transmission gear oil tube for complete scooter oil service.",
     specs: {
       "Engine Oil": "800 ml 10W-30 JASO MB",
@@ -1247,7 +1247,7 @@ const PRODUCTS_DATA = [
     stock: 48,
     badge: "Active Cleansing",
     isGenuine: true,
-    image: "https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=600&q=80",
+    image: "images/products/sba-lub-005.jpg",
     description: "Shell Active Cleansing Technology semi-synthetic 10W-40 oil prevents sludge deposit build-up and dampens engine vibration at highway speeds.",
     specs: {
       "Grade": "10W-40 API SM / JASO MA2",

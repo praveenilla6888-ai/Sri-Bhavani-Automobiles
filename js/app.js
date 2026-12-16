@@ -184,10 +184,11 @@ function renderProducts() {
         </button>
 
         <!-- Product Image Container -->
-        <div class="relative bg-slate-100/70 pt-[75%] overflow-hidden cursor-pointer" onclick="openQuickView('${product.id}')">
+        <div class="relative bg-white border-b border-slate-100 pt-[75%] overflow-hidden cursor-pointer" onclick="openQuickView('${product.id}')">
           <img src="${product.image}" alt="${product.name}" 
                loading="lazy"
-               class="card-img-zoom absolute inset-0 w-full h-full object-cover">
+               onerror="this.onerror=null;this.src='images/logo.png';"
+               class="card-img-zoom absolute inset-0 w-full h-full object-contain p-3">
           <div class="absolute inset-0 bg-gradient-to-t from-slate-900/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
             <span class="text-slate-800 text-xs font-bold bg-white/95 backdrop-blur px-3 py-1.5 rounded-lg flex items-center gap-1.5 mx-auto shadow-md border border-slate-200">
               <i data-lucide="eye" class="w-3.5 h-3.5 text-red-600"></i> Quick View Details
@@ -532,7 +533,7 @@ function renderSearchDropdown(query) {
         ${preview.map(item => `
           <div class="p-2.5 hover:bg-slate-50 flex items-center gap-3 transition cursor-pointer"
                onclick="closeSearchDropdowns(); openQuickView('${item.id}');">
-            <img src="${item.image}" alt="${escapeHtml(item.name)}" class="w-11 h-11 rounded-lg object-cover border border-slate-200 shrink-0">
+            <img src="${item.image}" alt="${escapeHtml(item.name)}" class="w-11 h-11 rounded-lg object-contain bg-white p-0.5 border border-slate-200 shrink-0">
             <div class="flex-1 min-w-0">
               <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(item.name)}</div>
               <div class="text-[10px] text-slate-500 truncate">${escapeHtml(item.brand)} • SKU: ${escapeHtml(item.oemNumber || 'OEM')}</div>
@@ -811,7 +812,7 @@ function renderCartDrawer() {
 
   container.innerHTML = state.cart.map(item => `
     <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80 flex gap-3 items-center">
-      <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-lg bg-white shrink-0 border border-slate-200">
+      <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-contain p-1 rounded-lg bg-white shrink-0 border border-slate-200">
       <div class="flex-1 min-w-0">
         <h5 class="text-xs font-bold text-slate-800 truncate mb-0.5">${item.name}</h5>
         <p class="text-[11px] text-slate-500 mb-1 font-mono">SKU: ${item.oemNumber}</p>
@@ -950,7 +951,7 @@ function openWishlistDrawer() {
   } else {
     container.innerHTML = wishlistedItems.map(item => `
       <div class="p-3 bg-white rounded-xl border border-slate-200 flex gap-3 items-center">
-        <img src="${item.image}" alt="${item.name}" class="w-14 h-14 object-cover rounded-lg bg-slate-50 shrink-0">
+        <img src="${item.image}" alt="${item.name}" class="w-14 h-14 object-contain p-1 rounded-lg bg-white border border-slate-200 shrink-0">
         <div class="flex-1 min-w-0">
           <h5 class="text-xs font-bold text-slate-800 truncate">${item.name}</h5>
           <span class="text-xs font-bold text-red-600">₹${item.price}</span>
@@ -998,11 +999,11 @@ function openQuickView(productId) {
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
       <!-- Image Column -->
       <div class="flex flex-col gap-3">
-        <div class="bg-slate-100 rounded-2xl overflow-hidden aspect-square border border-slate-200 flex items-center justify-center">
-          <img id="quickview-main-img" src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">
+        <div class="bg-white rounded-2xl overflow-hidden aspect-square border border-slate-200 flex items-center justify-center p-4">
+          <img id="quickview-main-img" src="${product.image}" alt="${product.name}" class="w-full h-full object-contain">
         </div>
         <div class="flex gap-2">
-          <img src="${product.image}" onclick="changeQuickViewImg('${product.image}')" class="w-16 h-16 rounded-xl object-cover cursor-pointer border-2 border-red-600">
+          <img src="${product.image}" onclick="changeQuickViewImg('${product.image}')" class="w-16 h-16 rounded-xl object-contain bg-white p-1 cursor-pointer border-2 border-red-600">
         </div>
 
         <!-- Fitment Checker Box -->

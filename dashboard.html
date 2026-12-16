@@ -744,12 +744,12 @@
         }
 
         const models = Array.isArray(part.compatibleModels) ? part.compatibleModels.slice(0, 3).join(', ') : 'Universal';
-        const img = part.image || 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=120&q=80';
+        const img = part.image || 'images/logo.png';
 
         tr.innerHTML = `
           <td class="py-3 px-4">
             <div class="flex items-center gap-3">
-              <img src="${img}" alt="${part.name}" class="w-10 h-10 object-cover rounded-xl border border-slate-200 shrink-0">
+              <img src="${img}" alt="${part.name}" class="w-10 h-10 object-contain bg-white p-0.5 rounded-xl border border-slate-200 shrink-0">
               <div>
                 <div class="font-bold text-slate-900 leading-snug">${part.name}</div>
                 <div class="text-[11px] font-mono text-slate-400">OEM: ${part.oemNumber || 'OEM-GEN-01'}</div>
@@ -927,7 +927,7 @@
         stock,
         rating: 5.0,
         reviewsCount: 1,
-        image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=400&q=80',
+        image: 'images/logo.png',
         description: `${name} authentic spare part for ${models.join(', ')}. Sourced by Sri Bhavani Automobiles Mummidivaram.`
       };
 
