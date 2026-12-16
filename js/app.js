@@ -38,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateWishlistBadge();
   initCountdownTimer();
   init3DTilt();
+  initScrollReveal();
 });
 
 // Render or Re-render Lucide Icons safely
@@ -226,10 +227,12 @@ function renderProducts() {
 
           <!-- Price & Action Section -->
           <div>
-            <div class="flex items-baseline gap-2 mb-3">
-              <span class="text-2xl font-black text-slate-900">₹${product.price}</span>
-              <span class="text-xs text-slate-400 line-through">₹${product.mrp}</span>
-              <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">${discount}% OFF</span>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-baseline gap-2 tabular-nums">
+                <span class="text-2xl font-black text-slate-900">₹${product.price}</span>
+                <span class="text-xs text-slate-400 line-through">₹${product.mrp}</span>
+              </div>
+              <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md">${discount}% OFF</span>
             </div>
 
             <!-- Action Buttons Grid with 3D tactile press physics -->
@@ -1373,4 +1376,29 @@ function init3DTilt() {
     });
   });
 }
+
+// ----------------------------------------------------
+// EXECUTIVE SCROLL REVEAL ENGINE
+// ----------------------------------------------------
+function initScrollReveal() {
+  const targets = document.querySelectorAll('.reveal-on-scroll');
+  if (!targets.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(el => el.classList.add('reveal-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('reveal-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+  targets.forEach(el => observer.observe(el));
+}
+
 
