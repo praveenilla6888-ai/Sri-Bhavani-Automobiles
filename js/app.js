@@ -66,16 +66,27 @@ function filterProducts() {
 
   // Bike Filter (Brand & Model)
   if (state.bikeFilter.model) {
-    result = result.filter(p => {
-      if (p.compatibleModels.includes("Universal For All Riders") || 
-          p.compatibleModels.includes("Universal For All Chain Bikes") ||
-          p.brand === 'Universal') {
-        return true;
-      }
-      return p.compatibleModels.some(model => 
-        model.toLowerCase().includes(state.bikeFilter.model.toLowerCase())
-      );
+    const selectedModel = state.bikeFilter.model.toLowerCase();
+    const isExactMatch = (p) => p.compatibleModels.some(model => {
+      const m = model.toLowerCase();
+      return m.includes(selectedModel) || selectedModel.includes(m);
     });
+    const isUniversalMatch = (p) =>
+      p.compatibleModels.includes("Universal For All Riders") ||
+      p.compatibleModels.includes("Universal For All Chain Bikes") ||
+      p.brand === 'Universal';
+
+    result = result.filter(p => isExactMatch(p) || isUniversalMatch(p));
+    // Prioritize exact vehicle-fitment OEM parts ahead of universal items
+    result.sort((a, b) => (isExactMatch(b) ? 1 : 0) - (isExactMatch(a) ? 1 : 0));
+  } else if (state.bikeFilter.brand) {
+    const selectedBrand = state.bikeFilter.brand;
+    const brandModels = (BIKE_CATALOG[selectedBrand]?.models || []).map(m => m.toLowerCase());
+    result = result.filter(p =>
+      p.brand === selectedBrand ||
+      p.brand === 'Universal' ||
+      p.compatibleModels.some(m => brandModels.some(bm => bm.includes(m.toLowerCase()) || m.toLowerCase().includes(bm)))
+    );
   }
 
   // Search Query
@@ -353,6 +364,7 @@ function setupCategoryChips() {
             class="category-chip px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:border-red-400 text-slate-700 text-xs font-bold shrink-0 transition flex items-center gap-2 ${state.activeCategory === cat.id ? 'active' : ''}">
       <i data-lucide="${cat.icon}" class="w-4 h-4 text-red-600"></i>
       <span>${cat.name}</span>
+      <span class="text-[10px] opacity-75 font-extrabold">(${cat.count})</span>
     </button>
   `).join('');
 

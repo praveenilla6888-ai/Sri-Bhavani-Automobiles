@@ -608,54 +608,722 @@ const PRODUCTS_DATA = [
       "Pack Contents": "1x Motul C1 Clean (400ml) + 1x Motul C2 Lube (400ml) + Free Chain Grunge Brush",
       "Compatibility": "O-Ring, X-Ring, Z-Ring & Non O-Ring Chains"
     }
+  },
+
+  // --- EXPANDED ENGINE & FILTERS ---
+  {
+    id: "sba-eng-005",
+    name: "Honda Shine 125 / SP 125 Genuine Clutch Plate & Friction Assembly",
+    category: "Engine Parts",
+    brand: "Honda",
+    compatibleModels: ["Shine 125", "SP 125", "Unicorn 160", "Livo 110"],
+    oemNumber: "22201-KTE-910",
+    price: 740,
+    mrp: 980,
+    rating: 4.8,
+    reviewsCount: 118,
+    stock: 28,
+    badge: "OEM Genuine",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80",
+    description: "Original Honda 2Wheelers 4-plate clutch friction kit engineered for smooth commuter gear transitions, high pickup, and long mileage life.",
+    specs: {
+      "Plates Included": "4 Friction Plates + 3 Pressure Steel Plates",
+      "Engine Family": "Honda 125cc / 160cc eSP",
+      "Warranty": "6 Months OEM Guarantee"
+    }
+  },
+  {
+    id: "sba-eng-006",
+    name: "TVS Apache RTR 160 / 180 Timing Chain & Tensioner Kit",
+    category: "Engine Parts",
+    brand: "TVS",
+    compatibleModels: ["Apache RTR 160 4V", "Apache RTR 200 4V", "Raider 125", "Ronin 225"],
+    oemNumber: "N9011050",
+    price: 620,
+    mrp: 820,
+    rating: 4.7,
+    reviewsCount: 74,
+    stock: 20,
+    badge: "Silent Drive",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80",
+    description: "Complete silent cam timing chain, auto tensioner, and chain guide pad kit. Eliminates engine tappet rattle and ensures accurate valve timing.",
+    specs: {
+      "Kit Includes": "Cam Chain, Auto Tensioner, 2 Nylon Guides",
+      "Material": "Heat-treated Alloy Steel",
+      "Origin": "TVS Genuine Parts"
+    }
+  },
+  {
+    id: "sba-eng-007",
+    name: "Suzuki Access 125 / Burgman Genuine Cylinder Piston Block Kit",
+    category: "Engine Parts",
+    brand: "Suzuki",
+    compatibleModels: ["Access 125", "Burgman Street 125", "Avenis 125"],
+    oemNumber: "11210-33G60-000",
+    price: 2450,
+    mrp: 2990,
+    rating: 4.9,
+    reviewsCount: 92,
+    stock: 9,
+    badge: "OEM Quality",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80",
+    description: "Genuine Suzuki SEP (Suzuki Eco Performance) 124cc cylinder block assembly with precision-fitted piston, rings, and wrist pin for smoking or low-compression scooters.",
+    specs: {
+      "Displacement": "124 cc",
+      "Technology": "SEP High-Efficiency Coating",
+      "Kit Contents": "Cylinder Block, Piston, Rings, Pin, Base & Head Gasket"
+    }
+  },
+  {
+    id: "sba-eng-008",
+    name: "KTM Duke 200 / RC 200 Mahle Oil Filter, Air Filter & Gasket Service Kit",
+    category: "Engine Parts",
+    brand: "KTM",
+    compatibleModels: ["Duke 200", "Duke 250", "RC 200", "Duke 125", "Adventure 250"],
+    oemNumber: "JG-571-014-KIT",
+    price: 780,
+    mrp: 990,
+    rating: 4.9,
+    reviewsCount: 156,
+    stock: 32,
+    badge: "Service Kit",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=600&q=80",
+    description: "All-in-one KTM periodic service kit featuring high-flow air filter element, Mahle genuine oil filter cartridge, O-ring seal, and magnetic drain strainer mesh.",
+    specs: {
+      "Filter Media": "Pleated Micro-Fiber Synthetic",
+      "Compatibility": "KTM LC4c / 125-250cc Liquid Cooled",
+      "Recommended Interval": "Every 5,000 km"
+    }
+  },
+  {
+    id: "sba-eng-009",
+    name: "Royal Enfield J-Series Classic 350 / Hunter 350 Air & Oil Filter Combo",
+    category: "Engine Parts",
+    brand: "Royal Enfield",
+    compatibleModels: ["Classic 350", "Hunter 350", "Meteor 350", "Bullet 350"],
+    oemNumber: "RLA00239-COMBO",
+    price: 495,
+    mrp: 650,
+    rating: 4.9,
+    reviewsCount: 210,
+    stock: 44,
+    badge: "Best Seller",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80",
+    description: "Genuine Royal Enfield J-Series maintenance filter pack. Keeps your 349cc engine breathing dust-free air and ensures clean oil circulation.",
+    specs: {
+      "Engine": "349cc J-Series Single Cylinder",
+      "Contents": "1 Air Filter + 1 Oil Filter + 2 Sump O-Rings",
+      "Origin": "Royal Enfield Genuine Accessories & Spares"
+    }
+  },
+  {
+    id: "sba-eng-010",
+    name: "Bajaj Pulsar NS200 / Dominar 400 Genuine Clutch Hub & Plate Kit",
+    category: "Engine Parts",
+    brand: "Bajaj",
+    compatibleModels: ["Pulsar NS200", "Pulsar N250", "Dominar 400", "Pulsar 220F"],
+    oemNumber: "JL-551-409",
+    price: 1650,
+    mrp: 2050,
+    rating: 4.8,
+    reviewsCount: 68,
+    stock: 11,
+    badge: "Heavy Duty",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80",
+    description: "Complete slip-assist clutch friction and pressure plate assembly designed for high-torque liquid-cooled Bajaj motorcycles.",
+    specs: {
+      "Torque Rating": "Up to 35 Nm",
+      "Fitment": "6-Speed Slipper Clutch / Standard 200cc",
+      "Warranty": "6 Months Genuine Guarantee"
+    }
+  },
+
+  // --- EXPANDED BRAKES & DISCS ---
+  {
+    id: "sba-brk-004",
+    name: "Royal Enfield Classic 350 / Hunter 350 ByBre Front & Rear Brake Pad Set",
+    category: "Brakes & Discs",
+    brand: "Royal Enfield",
+    compatibleModels: ["Classic 350", "Hunter 350", "Meteor 350", "Himalayan 411/450", "Bullet 350"],
+    oemNumber: "RE-BYB-PAD-CMB",
+    price: 940,
+    mrp: 1250,
+    rating: 4.9,
+    reviewsCount: 164,
+    stock: 26,
+    badge: "Combo Offer",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=600&q=80",
+    description: "Genuine ByBre (Brembo India) front and rear organic-ceramic disc brake pad combo for Royal Enfield Dual-Channel ABS motorcycles.",
+    specs: {
+      "Manufacturer": "ByBre (Brembo Group)",
+      "Package": "Front Caliper Pair + Rear Caliper Pair",
+      "Noise": "Anti-Squeal Chamfered Edge"
+    }
+  },
+  {
+    id: "sba-brk-005",
+    name: "Bajaj Pulsar 150 / N160 / NS200 Front Petal Disc Rotor Plate (260mm)",
+    category: "Brakes & Discs",
+    brand: "Bajaj",
+    compatibleModels: ["Pulsar 150", "Pulsar N160", "Pulsar NS200", "Pulsar 180", "Pulsar 220F"],
+    oemNumber: "DK-151-045",
+    price: 1150,
+    mrp: 1490,
+    rating: 4.8,
+    reviewsCount: 83,
+    stock: 14,
+    badge: "OEM Quality",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=600&q=80",
+    description: "Precision-ground stainless steel petal front brake disc rotor with cross-drilled cooling vents for warp-free high-speed braking.",
+    specs: {
+      "Outer Diameter": "260 mm",
+      "Mounting": "6-Bolt Pattern",
+      "Thickness": "4.0 mm Heat-Treated Steel"
+    }
+  },
+  {
+    id: "sba-brk-006",
+    name: "Suzuki Access 125 / Gixxer Front Disc Brake Pad Kit",
+    category: "Brakes & Discs",
+    brand: "Suzuki",
+    compatibleModels: ["Access 125", "Burgman Street 125", "Avenis 125", "Gixxer 150", "Gixxer SF 250"],
+    oemNumber: "59300-33850-000",
+    price: 390,
+    mrp: 520,
+    rating: 4.7,
+    reviewsCount: 95,
+    stock: 34,
+    badge: "Popular",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=600&q=80",
+    description: "Original Nissin-spec brake pads for Suzuki scooters and motorcycles. Smooth modulation in heavy city traffic with minimal rotor wear.",
+    specs: {
+      "Caliper Spec": "Nissin 2-Piston",
+      "Material": "Semi-Metallic Low Dust"
+    }
+  },
+  {
+    id: "sba-brk-007",
+    name: "Hero Xpulse 200 / Xtreme 125R / Glamour Front Nissin Brake Pads",
+    category: "Brakes & Discs",
+    brand: "Hero",
+    compatibleModels: ["Xpulse 200", "Xtreme 125R", "Glamour 125", "Karizma XMR"],
+    oemNumber: "06455-KTR-901",
+    price: 340,
+    mrp: 450,
+    rating: 4.8,
+    reviewsCount: 61,
+    stock: 30,
+    badge: "Genuine",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=600&q=80",
+    description: "Genuine Hero OEM front disc pads engineered for wet trails and daily highway commuting.",
+    specs: {
+      "Position": "Front Wheel Disc",
+      "Fits": "240mm / 276mm Petal Discs"
+    }
+  },
+
+  // --- EXPANDED CHAINS & SPROCKETS ---
+  {
+    id: "sba-chn-004",
+    name: "Royal Enfield Classic 350 / Meteor 350 Heavy Duty O-Ring Chain Sprocket Kit",
+    category: "Chains & Sprockets",
+    brand: "Royal Enfield",
+    compatibleModels: ["Classic 350", "Meteor 350", "Hunter 350", "Bullet 350"],
+    oemNumber: "RLN-RE-350-OR",
+    price: 2290,
+    mrp: 2790,
+    rating: 4.9,
+    reviewsCount: 185,
+    stock: 16,
+    badge: "Heavy Duty",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80",
+    description: "520-pitch heavy-duty sealed O-Ring drive chain with 15T front & 42T rear hardened sprockets designed for high-torque 350cc thumpers.",
+    specs: {
+      "Pitch": "520 O-Ring Sealed",
+      "Sprockets": "15T Front / 42T Rear",
+      "Brand": "Rolon / Royal Enfield Spec"
+    }
+  },
+  {
+    id: "sba-chn-005",
+    name: "KTM Duke 200 / RC 200 / Duke 250 Rolon Brass O-Ring Chain Kit",
+    category: "Chains & Sprockets",
+    brand: "KTM",
+    compatibleModels: ["Duke 200", "Duke 250", "Duke 390", "RC 200", "RC 390"],
+    oemNumber: "RLN-KTM-520BR",
+    price: 2490,
+    mrp: 3100,
+    rating: 4.9,
+    reviewsCount: 132,
+    stock: 12,
+    badge: "Racing Grade",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80",
+    description: "High-tensile brass plated 520 ORH chain kit for aggressive acceleration and zero stretch on KTM Duke and RC series.",
+    specs: {
+      "Chain Pitch": "520 Sealed Brass O-Ring",
+      "Tensile Strength": "34 kN",
+      "Sprocket Teeth": "14T / 42T"
+    }
+  },
+  {
+    id: "sba-chn-006",
+    name: "TVS Apache RTR 160 4V / 200 4V Genuine Chain Sprocket Kit",
+    category: "Chains & Sprockets",
+    brand: "TVS",
+    compatibleModels: ["Apache RTR 160 4V", "Apache RTR 200 4V", "Raider 125", "Ronin 225"],
+    oemNumber: "N9320450",
+    price: 1290,
+    mrp: 1620,
+    rating: 4.8,
+    reviewsCount: 97,
+    stock: 22,
+    badge: "OEM Genuine",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=600&q=80",
+    description: "Original TVS racing-tuned chain & sprocket set delivering crisp throttle delivery and quiet chain travel.",
+    specs: {
+      "Chain Spec": "428H O-Ring 130 Links",
+      "Rear Sprocket": "45T High-Carbon Steel"
+    }
+  },
+
+  // --- EXPANDED ELECTRICALS & IGNITION ---
+  {
+    id: "sba-ele-004",
+    name: "Hero Splendor / HF Deluxe Genuine RR Voltage Regulator & Ignition Coil",
+    category: "Electricals",
+    brand: "Hero",
+    compatibleModels: ["Splendor Plus", "HF Deluxe", "Passion Pro", "Glamour 125"],
+    oemNumber: "31600-KCC-900",
+    price: 460,
+    mrp: 620,
+    rating: 4.8,
+    reviewsCount: 138,
+    stock: 38,
+    badge: "OEM Quality",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80",
+    description: "Original Hero Regulator-Rectifier (RR Unit) + HT Ignition Coil pack. Protects your battery from overcharging and prevents headlight flickering.",
+    specs: {
+      "Output Voltage": "14.2V Regulated DC",
+      "Connector": "4-Pin Waterproof OEM Plug",
+      "Warranty": "6 Months"
+    }
+  },
+  {
+    id: "sba-ele-005",
+    name: "Amaron Pro Bike Rider 12V 4Ah MF Battery (AP-BTZ4L) for Scooters & 125cc",
+    category: "Electricals",
+    brand: "Universal",
+    compatibleModels: ["Activa 6G", "Activa 5G", "Jupiter 110", "Access 125", "Splendor Plus", "Shine 125", "SP 125"],
+    oemNumber: "AMR-AP-BTZ4L",
+    price: 1090,
+    mrp: 1390,
+    rating: 4.9,
+    reviewsCount: 410,
+    stock: 28,
+    badge: "48M Warranty",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80",
+    description: "High-cranking power VRLA sealed battery ideal for self-start scooters and 100cc-125cc commuter bikes. Zero maintenance required.",
+    specs: {
+      "Voltage / Capacity": "12V / 4Ah",
+      "Technology": "AGM Valve Regulated",
+      "Warranty": "48 Months (24 Free + 24 Pro-rata)"
+    }
+  },
+  {
+    id: "sba-ele-006",
+    name: "Bajaj Pulsar 150 / 180 / 220F Genuine Stator Magneto Coil Plate Assembly",
+    category: "Electricals",
+    brand: "Bajaj",
+    compatibleModels: ["Pulsar 150", "Pulsar 180", "Pulsar 220F", "Avenger 160"],
+    oemNumber: "DH-111-015",
+    price: 1180,
+    mrp: 1490,
+    rating: 4.7,
+    reviewsCount: 54,
+    stock: 15,
+    badge: "OEM Genuine",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=600&q=80",
+    description: "12-pole copper-wound stator coil with integrated pick-up pulsar sensor coil. Restores battery charging and strong spark ignition.",
+    specs: {
+      "Winding": "100% Pure Copper Enamel Wire",
+      "Poles": "12-Pole Full DC Charging"
+    }
+  },
+  {
+    id: "sba-ele-007",
+    name: "TVS Jupiter / Ntorq 125 Digital Speedometer Sensor & Starter Relay Kit",
+    category: "Electricals",
+    brand: "TVS",
+    compatibleModels: ["Jupiter 110", "Jupiter 125", "Ntorq 125", "Raider 125"],
+    oemNumber: "K6160890",
+    price: 540,
+    mrp: 720,
+    rating: 4.8,
+    reviewsCount: 66,
+    stock: 24,
+    badge: "Genuine",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80",
+    description: "Genuine TVS wheel speed hall sensor and heavy-duty starter solenoid relay for instant self-start and accurate odometer reading.",
+    specs: {
+      "Kit Includes": "Speed Sensor + Starter Relay Solenoid",
+      "Voltage": "12V DC"
+    }
+  },
+
+  // --- EXPANDED TYRES & TUBES ---
+  {
+    id: "sba-tyr-004",
+    name: "MRF Zapper-C1 120/80-17 Rear Tubeless Tyre for Pulsar / Apache / FZ",
+    category: "Tyres & Tubes",
+    brand: "Universal",
+    compatibleModels: ["Pulsar 150", "Pulsar 180", "Apache RTR 160 4V", "FZ-S V3", "Gixxer 150"],
+    oemNumber: "MRF-ZPC1-1208017",
+    price: 2350,
+    mrp: 2850,
+    rating: 4.9,
+    reviewsCount: 242,
+    stock: 14,
+    badge: "Best Seller",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80",
+    description: "Wide-profile rear tubeless tyre designed for confident cornering lean angles, quick water drainage, and superior highway stability.",
+    specs: {
+      "Size": "120/80 - 17 M/C 61P",
+      "Type": "Tubeless",
+      "Warranty": "6 Years MRF Standard"
+    }
+  },
+  {
+    id: "sba-tyr-005",
+    name: "Michelin Pilot Street 2 140/70-17 Radial Rear Tyre for R15 / MT-15 / Duke",
+    category: "Tyres & Tubes",
+    brand: "Universal",
+    compatibleModels: ["R15 V3", "R15 V4", "MT-15", "Duke 200", "Duke 250", "RC 200", "FZ-S V4"],
+    oemNumber: "MCH-PS2-1407017",
+    price: 3890,
+    mrp: 4590,
+    rating: 5.0,
+    reviewsCount: 178,
+    stock: 8,
+    badge: "Racing Grade",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=600&q=80",
+    description: "Sports radial compound with progressive lateral grooves inspired by MotoGP wet tyres. Exceptional wet & dry cornering grip.",
+    specs: {
+      "Size": "140/70 - 17 66S",
+      "Construction": "Steel Radial Tubeless",
+      "Position": "Rear Sport"
+    }
+  },
+  {
+    id: "sba-tyr-006",
+    name: "CEAT Zoom Plus / Gripp 120/80-18 Royal Enfield Classic Rear Tyre",
+    category: "Tyres & Tubes",
+    brand: "Royal Enfield",
+    compatibleModels: ["Classic 350", "Bullet 350", "Meteor 350", "CB350 H'ness"],
+    oemNumber: "CET-RE-1208018",
+    price: 2650,
+    mrp: 3200,
+    rating: 4.8,
+    reviewsCount: 112,
+    stock: 10,
+    badge: "Cruiser Spec",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=600&q=80",
+    description: "Heavy cruiser tread block tyre engineered for Royal Enfield 350cc rear wheels. Absorbs bad tarmac shocks and gives steady straight-line tracking.",
+    specs: {
+      "Size": "120/80 - 18 62P",
+      "Position": "Rear Wheel",
+      "Warranty": "5 Years CEAT Warranty"
+    }
+  },
+
+  // --- EXPANDED CABLES & CONTROLS ---
+  {
+    id: "sba-cbl-003",
+    name: "Royal Enfield Classic 350 / Hunter 350 Clutch & Throttle Cable Kit",
+    category: "Cables",
+    brand: "Royal Enfield",
+    compatibleModels: ["Classic 350", "Hunter 350", "Bullet 350", "Meteor 350"],
+    oemNumber: "594570-CBL-SET",
+    price: 380,
+    mrp: 510,
+    rating: 4.8,
+    reviewsCount: 128,
+    stock: 32,
+    badge: "Touring Must-Have",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80",
+    description: "Genuine heavy-gauge nylon-lined clutch and accelerator cable kit. Essential touring spare kit for every Royal Enfield rider.",
+    specs: {
+      "Includes": "1 Clutch Cable + 1 Throttle Cable",
+      "Inner Wire": "Multi-strand Braided Steel"
+    }
+  },
+  {
+    id: "sba-cbl-004",
+    name: "Honda Activa 6G / 5G Genuine Front & Rear Combi-Brake Cable Set",
+    category: "Cables",
+    brand: "Honda",
+    compatibleModels: ["Activa 6G", "Activa 5G", "Activa 125", "Dio"],
+    oemNumber: "43450-K0L-D01",
+    price: 310,
+    mrp: 420,
+    rating: 4.7,
+    reviewsCount: 114,
+    stock: 42,
+    badge: "OEM Genuine",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80",
+    description: "Original Honda Combi-Brake System (CBS) front and rear brake cable pair with factory equalizer adjustment ends.",
+    specs: {
+      "System": "Honda CBS (Combi Brake)",
+      "Package": "Front Brake Cable + Rear Brake Cable"
+    }
+  },
+  {
+    id: "sba-cbl-005",
+    name: "Yamaha R15 V3 / V4 / MT-15 Genuine Low-Friction Clutch Cable",
+    category: "Cables",
+    brand: "Yamaha",
+    compatibleModels: ["R15 V3", "R15 V4", "MT-15", "FZ-S V3", "FZ-S V4"],
+    oemNumber: "BK7-F6335-00",
+    price: 260,
+    mrp: 340,
+    rating: 4.9,
+    reviewsCount: 77,
+    stock: 29,
+    badge: "Feather Pull",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80",
+    description: "Genuine Yamaha PTFE-sleeved clutch cable designed for slipper-clutch smoothness and high-RPM aggressive shifting.",
+    specs: {
+      "Coating": "Pre-Lubricated PTFE Sleeve",
+      "Fitment": "Direct OEM Clip-on Routing"
+    }
+  },
+
+  // --- EXPANDED SUSPENSION & CHASSIS ---
+  {
+    id: "sba-sus-003",
+    name: "Gabriel / Endurance Rear Monoshock Absorber for Pulsar NS200 / R15 / MT-15",
+    category: "Suspension",
+    brand: "Universal",
+    compatibleModels: ["Pulsar NS200", "R15 V3", "R15 V4", "MT-15", "Apache RTR 160 4V", "Gixxer 150"],
+    oemNumber: "END-MONO-305",
+    price: 2890,
+    mrp: 3550,
+    rating: 4.8,
+    reviewsCount: 69,
+    stock: 9,
+    badge: "Nitrox Charged",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=600&q=80",
+    description: "High-pressure nitrogen gas-charged hydraulic rear monoshock absorber with 7-step preload adjustment for sporty handling and pillion comfort.",
+    specs: {
+      "Damping": "Gas-Charged Hydraulic Monotube",
+      "Adjustability": "7-Step Spring Preload",
+      "Spring Color": "Metallic Crimson / Black"
+    }
+  },
+  {
+    id: "sba-sus-004",
+    name: "Honda Activa 6G / Dio Telescopic Front Fork Leg Pair (Left & Right)",
+    category: "Suspension",
+    brand: "Honda",
+    compatibleModels: ["Activa 6G", "Activa 125", "Activa H-Smart", "Dio"],
+    oemNumber: "51400-K0L-D01",
+    price: 2650,
+    mrp: 3250,
+    rating: 4.8,
+    reviewsCount: 53,
+    stock: 10,
+    badge: "OEM Complete Pair",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=600&q=80",
+    description: "Complete factory-filled telescopic front fork damper legs ready for bolt-on replacement on Activa 6G and 125 scooters.",
+    specs: {
+      "Type": "Telescopic Hydraulic Fork",
+      "Includes": "Left Fork Assembly + Right Fork Assembly"
+    }
+  },
+
+  // --- EXPANDED ACCESSORIES & BODY PROTECTION ---
+  {
+    id: "sba-acc-004",
+    name: "Honda Activa 6G / 125 Complete Stainless Steel Body Guard Kit (Chrome)",
+    category: "Accessories",
+    brand: "Honda",
+    compatibleModels: ["Activa 6G", "Activa 5G", "Activa 125", "Activa H-Smart"],
+    oemNumber: "ACC-ACT6G-SSG",
+    price: 1190,
+    mrp: 1599,
+    rating: 4.8,
+    reviewsCount: 189,
+    stock: 22,
+    badge: "Rust Proof 304",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80",
+    description: "Heavy-gauge rust-free 304 stainless steel 360 perimeter guard kit protecting your scooter's front mudguard, side panels, and tail from parking scratches.",
+    specs: {
+      "Material": "304 Grade Polished Stainless Steel",
+      "Kit Pieces": "Front Guard + Side Body Guard + Front Fender Bumper + Nuts & Clamps"
+    }
+  },
+  {
+    id: "sba-acc-005",
+    name: "Royal Enfield Classic 350 / Meteor Heavy Airfly Leg Guard Crash Bar",
+    category: "Accessories",
+    brand: "Royal Enfield",
+    compatibleModels: ["Classic 350", "Bullet 350", "Meteor 350", "Hunter 350"],
+    oemNumber: "KXA00001-AF",
+    price: 1750,
+    mrp: 2350,
+    rating: 4.9,
+    reviewsCount: 176,
+    stock: 15,
+    badge: "Best Seller",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80",
+    description: "32mm thick seamless steel pipe Airfly crash guard with dual slider pads. Protects engine casing, fuel tank, and rider legs in accidental falls.",
+    specs: {
+      "Pipe Diameter": "32 mm Heavy Duty Seamless Steel",
+      "Finish": "Triple Layer Gloss / Matte Black Powder Coat",
+      "Weight": "3.8 kg"
+    }
+  },
+
+  // --- EXPANDED LUBRICANTS & MAINTENANCE ---
+  {
+    id: "sba-lub-004",
+    name: "Honda Genuine Pro 4-Stroke Scooter Oil 10W-30 (800ml) + Gear Oil Combo",
+    category: "Oils & Lubricants",
+    brand: "Honda",
+    compatibleModels: ["Activa 6G", "Activa 5G", "Activa 125", "Dio", "Jupiter 110", "Access 125"],
+    oemNumber: "HND-10W30-CMB",
+    price: 395,
+    mrp: 485,
+    rating: 4.9,
+    reviewsCount: 340,
+    stock: 65,
+    badge: "Scooter Service Combo",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=600&q=80",
+    description: "Official Honda JASO MB low-friction 10W-30 automatic scooter engine oil paired with 120ml transmission gear oil tube for complete scooter oil service.",
+    specs: {
+      "Engine Oil": "800 ml 10W-30 JASO MB",
+      "Gear Oil": "120 ml SAE 80W-90 Squeeze Tube",
+      "Benefit": "Higher Scooter Mileage & Smooth Pick-up"
+    }
+  },
+  {
+    id: "sba-lub-005",
+    name: "Shell Advance AX7 10W-40 Semi-Synthetic Motorcycle Engine Oil (1 Litre)",
+    category: "Oils & Lubricants",
+    brand: "Universal",
+    compatibleModels: ["Pulsar 150", "Pulsar N160", "Apache RTR 160 4V", "Shine 125", "SP 125", "FZ-S V3", "Gixxer 150"],
+    oemNumber: "SHL-AX7-10W40",
+    price: 465,
+    mrp: 560,
+    rating: 4.9,
+    reviewsCount: 295,
+    stock: 48,
+    badge: "Active Cleansing",
+    isGenuine: true,
+    image: "https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=600&q=80",
+    description: "Shell Active Cleansing Technology semi-synthetic 10W-40 oil prevents sludge deposit build-up and dampens engine vibration at highway speeds.",
+    specs: {
+      "Grade": "10W-40 API SM / JASO MA2",
+      "Volume": "1.0 Litre",
+      "Suitable For": "125cc to 200cc Geared Motorcycles"
+    }
   }
 ];
 
-// Available Bike Brands & Models for the Bike Finder Widget
+// Available Bike Brands & Models for the Bike Finder Widget (Expanded Indian 2-Wheeler Lineup)
 const BIKE_CATALOG = {
   "Hero": {
     logo: "assets/brands/hero.svg",
-    models: ["Splendor Plus", "HF Deluxe", "Passion Pro", "Glamour 125", "Xpulse 200", "Pleasure Plus", "Maestro Edge"]
+    models: [
+      "Splendor Plus", "Splendor Plus XTEC", "HF Deluxe", "Passion Pro", "Glamour 125",
+      "Xtreme 125R", "Xtreme 160R", "Xpulse 200", "Karizma XMR", "Pleasure Plus", "Maestro Edge", "Destini 125"
+    ]
   },
   "Honda": {
     logo: "assets/brands/honda.svg",
-    models: ["Activa 6G", "Activa 5G", "Activa 125", "Shine 125", "SP 125", "Unicorn 160", "Dio", "Hornet 2.0"]
+    models: [
+      "Activa 6G", "Activa 5G", "Activa 125", "Activa H-Smart", "Shine 125", "SP 125",
+      "Unicorn 160", "Livo 110", "Dio", "Hornet 2.0", "CB350 H'ness"
+    ]
   },
   "Bajaj": {
     logo: "assets/brands/bajaj.svg",
-    models: ["Pulsar 150", "Pulsar 180", "Pulsar 220F", "Pulsar NS200", "Platina 100", "Avenger 160", "Dominar 400"]
+    models: [
+      "Pulsar 150", "Pulsar N160", "Pulsar 180", "Pulsar 220F", "Pulsar NS200",
+      "Pulsar N250", "Platina 100", "CT 110X", "Avenger 160", "Dominar 400", "Chetak EV"
+    ]
   },
   "TVS": {
     logo: "assets/brands/tvs.svg",
-    models: ["Apache RTR 160 4V", "Apache RTR 200 4V", "Jupiter 110", "Jupiter 125", "Ntorq 125", "Raider 125", "XL 100"]
+    models: [
+      "Apache RTR 160 4V", "Apache RTR 200 4V", "Jupiter 110", "Jupiter 125",
+      "Ntorq 125", "Raider 125", "Ronin 225", "Star City Plus", "XL 100", "iQube Electric"
+    ]
   },
   "Royal Enfield": {
     logo: "assets/brands/royalenfield.svg",
-    models: ["Classic 350", "Bullet 350", "Hunter 350", "Meteor 350", "Himalayan 411/450", "Continental GT 650"]
+    models: [
+      "Classic 350", "Bullet 350", "Electra 350", "Hunter 350", "Meteor 350",
+      "Himalayan 411/450", "Guerrilla 450", "Interceptor 650", "Continental GT 650", "Super Meteor 650"
+    ]
   },
   "Yamaha": {
     logo: "assets/brands/yamaha.svg",
-    models: ["R15 V3", "R15 V4", "MT-15", "FZ-S V3", "FZ-S V4", "RayZR 125", "Aerox 155"]
+    models: [
+      "R15 V3", "R15 V4", "MT-15", "FZ-S V3", "FZ-S V4", "FZ-X",
+      "Fascino 125", "RayZR 125", "Aerox 155"
+    ]
   },
   "Suzuki": {
     logo: "assets/brands/suzuki.svg",
-    models: ["Access 125", "Burgman Street 125", "Gixxer 150", "Gixxer SF 250", "Avenis 125"]
+    models: [
+      "Access 125", "Burgman Street 125", "Avenis 125", "Gixxer 150", "Gixxer SF 250", "V-Strom SX 250"
+    ]
   },
   "KTM": {
     logo: "assets/brands/ktm.svg",
-    models: ["Duke 200", "Duke 250", "Duke 390", "RC 200", "RC 390", "Adventure 390"]
+    models: [
+      "Duke 125", "Duke 200", "Duke 250", "Duke 390", "RC 200", "RC 390", "Adventure 250", "Adventure 390"
+    ]
   }
 };
 
 const CATEGORIES = [
-  { id: "all", name: "All Spares", icon: "grid", count: 24 },
-  { id: "Engine Parts", name: "Engine Parts", icon: "cpu", count: 4, desc: "Cylinder bore kits, valves, clutch plates & gaskets" },
-  { id: "Brakes & Discs", name: "Brakes & Discs", icon: "disc", count: 3, desc: "Brake shoes, disc pads, master cylinders & fluids" },
-  { id: "Chains & Sprockets", name: "Chains & Sprockets", icon: "link", count: 3, desc: "Rolon gold brass kits, O-ring & X-ring drive chains" },
-  { id: "Electricals", name: "Electricals & Lights", icon: "zap", count: 3, desc: "LED headlights, batteries, spark plugs & CDI units" },
-  { id: "Tyres & Tubes", name: "Tyres & Tubes", icon: "circle", count: 3, desc: "MRF, CEAT, Maxxis tubeless tyres for bikes & scooters" },
-  { id: "Cables", name: "Cables & Levers", icon: "git-commit", count: 2, desc: "Teflon clutch cables, throttle push-pull cables" },
-  { id: "Suspension", name: "Suspension & Fork", icon: "activity", count: 2, desc: "Shock absorbers, fork oil seals & front damper sets" },
-  { id: "Accessories", name: "Accessories & Body", icon: "shield", count: 3, desc: "Helmets, RE grill sets, all-metal phone mounts" },
-  { id: "Oils & Lubricants", name: "Oils & Lubricants", icon: "droplet", count: 3, desc: "Motul, Castrol 4T synthetic oils & chain maintenance" }
+  { id: "all", name: "All Spares", icon: "grid", count: PRODUCTS_DATA.length },
+  { id: "Engine Parts", name: "Engine Parts", icon: "cpu", count: PRODUCTS_DATA.filter(p => p.category === "Engine Parts").length, desc: "Cylinder bore kits, valves, clutch plates & filters" },
+  { id: "Brakes & Discs", name: "Brakes & Discs", icon: "disc", count: PRODUCTS_DATA.filter(p => p.category === "Brakes & Discs").length, desc: "Brake shoes, sintered disc pads & petal rotors" },
+  { id: "Chains & Sprockets", name: "Chains & Sprockets", icon: "link", count: PRODUCTS_DATA.filter(p => p.category === "Chains & Sprockets").length, desc: "Rolon gold brass kits, O-ring & X-ring drive chains" },
+  { id: "Electricals", name: "Electricals & Lights", icon: "zap", count: PRODUCTS_DATA.filter(p => p.category === "Electricals").length, desc: "LED headlights, batteries, spark plugs & stator coils" },
+  { id: "Tyres & Tubes", name: "Tyres & Tubes", icon: "circle", count: PRODUCTS_DATA.filter(p => p.category === "Tyres & Tubes").length, desc: "MRF, CEAT, Michelin & Maxxis tubeless tyres" },
+  { id: "Cables", name: "Cables & Levers", icon: "git-commit", count: PRODUCTS_DATA.filter(p => p.category === "Cables").length, desc: "Teflon clutch cables, throttle & combi-brake cables" },
+  { id: "Suspension", name: "Suspension & Fork", icon: "activity", count: PRODUCTS_DATA.filter(p => p.category === "Suspension").length, desc: "Monoshocks, fork legs, oil seals & rear damper sets" },
+  { id: "Accessories", name: "Accessories & Body", icon: "shield", count: PRODUCTS_DATA.filter(p => p.category === "Accessories").length, desc: "Helmets, crash bars, steel guards & phone mounts" },
+  { id: "Oils & Lubricants", name: "Oils & Lubricants", icon: "droplet", count: PRODUCTS_DATA.filter(p => p.category === "Oils & Lubricants").length, desc: "Motul, Castrol, Shell & Honda 4T oils & chain care" }
 ];
