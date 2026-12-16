@@ -97,7 +97,8 @@ function filterProducts() {
       p.name.toLowerCase().includes(q) ||
       p.category.toLowerCase().includes(q) ||
       p.brand.toLowerCase().includes(q) ||
-      p.oemNumber.toLowerCase().includes(q) ||
+      (p.oemNumber || '').toLowerCase().includes(q) ||
+      (p.description || '').toLowerCase().includes(q) ||
       p.compatibleModels.some(m => m.toLowerCase().includes(q))
     );
   }
@@ -315,23 +316,43 @@ function handleBikeFinderSubmit(e) {
   filterProducts();
 }
 
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 function renderActiveFiltersBanner() {
   const banner = document.getElementById('active-bike-filter-banner');
   if (!banner) return;
 
-  if (state.bikeFilter.brand || state.bikeFilter.model) {
+  const hasBike = !!(state.bikeFilter.brand || state.bikeFilter.model);
+  const hasSearch = !!(state.searchQuery && state.searchQuery.trim() !== '');
+
+  if (hasBike || hasSearch) {
     banner.classList.remove('hidden');
+    const parts = [];
+    if (hasBike) {
+      parts.push(`Vehicle: <strong class="text-red-700">${escapeHtml(state.bikeFilter.brand)} ${state.bikeFilter.model ? '- ' + escapeHtml(state.bikeFilter.model) : ''}</strong>`);
+    }
+    if (hasSearch) {
+      parts.push(`Search: <strong class="text-red-700">"${escapeHtml(state.searchQuery.trim())}"</strong>`);
+    }
+
     banner.innerHTML = `
-      <div class="bg-red-50 border border-red-200 rounded-xl px-4 py-2.5 flex items-center justify-between text-sm">
+      <div class="bg-red-50 border border-red-200 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-sm">
         <div class="flex items-center gap-2">
-          <i data-lucide="check-circle-2" class="w-4 h-4 text-red-600"></i>
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-red-600 shrink-0"></i>
           <span class="text-slate-800">
-            Filtered for: <strong class="text-red-700">${state.bikeFilter.brand} ${state.bikeFilter.model ? '- ' + state.bikeFilter.model : ''}</strong>
+            Filtered for: ${parts.join(' <span class="text-slate-400 mx-1">•</span> ')}
           </span>
         </div>
-        <button onclick="clearBikeFilter()" class="text-xs text-red-600 hover:text-red-800 font-bold underline flex items-center gap-1">
-          <i data-lucide="x" class="w-3.5 h-3.5"></i> Clear Filter
-        </button>
+        <div class="flex items-center gap-3">
+          ${hasSearch ? `<button onclick="clearHeaderSearch()" class="text-xs text-red-600 hover:text-red-800 font-bold underline flex items-center gap-1"><i data-lucide="x" class="w-3.5 h-3.5"></i> Clear Search</button>` : ''}
+          ${hasBike ? `<button onclick="clearBikeFilter()" class="text-xs text-red-600 hover:text-red-800 font-bold underline flex items-center gap-1"><i data-lucide="x" class="w-3.5 h-3.5"></i> Clear Bike</button>` : ''}
+        </div>
       </div>
     `;
     initLucideIcons();
@@ -423,8 +444,8 @@ function resetFilters() {
   state.bikeFilter = { brand: '', model: '' };
   state.sortBy = 'featured';
 
-  const searchInput = document.getElementById('main-search-input');
-  if (searchInput) searchInput.value = '';
+  syncSearchInputs('');
+  closeSearchDropdowns();
 
   setupCategoryChips();
   renderActiveFiltersBanner();
@@ -443,14 +464,190 @@ function resetFilters() {
 // SEARCH & SORT CONTROLS
 // ----------------------------------------------------
 
+function syncSearchInputs(value) {
+  const desktopInput = document.getElementById('main-search-input');
+  const mobileInput = document.getElementById('mobile-search-input');
+  const desktopClear = document.getElementById('main-search-clear');
+  const mobileClear = document.getElementById('mobile-search-clear');
+
+  if (desktopInput && desktopInput.value !== value) desktopInput.value = value;
+  if (mobileInput && mobileInput.value !== value) mobileInput.value = value;
+
+  const hasText = value.trim().length > 0;
+  if (desktopClear) desktopClear.classList.toggle('hidden', !hasText);
+  if (mobileClear) mobileClear.classList.toggle('hidden', !hasText);
+}
+
+function getSearchMatches(query) {
+  const q = query.toLowerCase().trim();
+  if (!q) return [];
+  return state.products.filter(p =>
+    p.name.toLowerCase().includes(q) ||
+    p.category.toLowerCase().includes(q) ||
+    p.brand.toLowerCase().includes(q) ||
+    (p.oemNumber || '').toLowerCase().includes(q) ||
+    (p.description || '').toLowerCase().includes(q) ||
+    p.compatibleModels.some(m => m.toLowerCase().includes(q))
+  );
+}
+
+function renderSearchDropdown(query) {
+  const dropdowns = [
+    document.getElementById('search-results-dropdown'),
+    document.getElementById('mobile-search-dropdown')
+  ].filter(Boolean);
+
+  const trimmed = query.trim();
+  if (!trimmed) {
+    dropdowns.forEach(d => {
+      d.classList.add('hidden');
+      d.innerHTML = '';
+    });
+    return;
+  }
+
+  const matches = getSearchMatches(trimmed);
+  const preview = matches.slice(0, 6);
+
+  const html = matches.length === 0
+    ? `
+      <div class="p-5 text-center space-y-2">
+        <p class="text-xs font-bold text-slate-700">No spares found for "${escapeHtml(trimmed)}"</p>
+        <p class="text-[11px] text-slate-500">Try searching by bike model (e.g. Splendor, Activa, Pulsar) or ask us on WhatsApp.</p>
+        <a href="https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent('Hi Sri Bhavani Automobiles, I am looking for: ' + trimmed)}"
+           target="_blank"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-[11px] font-bold">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Ask on WhatsApp
+        </a>
+      </div>
+    `
+    : `
+      <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-100 flex items-center justify-between text-[11px]">
+        <span class="font-bold text-slate-600">${matches.length} matching spare${matches.length === 1 ? '' : 's'}</span>
+        <button type="button" onclick="executeHeaderSearch(event)" class="text-red-600 hover:text-red-700 font-extrabold">
+          View all in catalog &darr;
+        </button>
+      </div>
+      <div class="max-h-72 overflow-y-auto divide-y divide-slate-100">
+        ${preview.map(item => `
+          <div class="p-2.5 hover:bg-slate-50 flex items-center gap-3 transition cursor-pointer"
+               onclick="closeSearchDropdowns(); openQuickView('${item.id}');">
+            <img src="${item.image}" alt="${escapeHtml(item.name)}" class="w-11 h-11 rounded-lg object-cover border border-slate-200 shrink-0">
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(item.name)}</div>
+              <div class="text-[10px] text-slate-500 truncate">${escapeHtml(item.brand)} • SKU: ${escapeHtml(item.oemNumber || 'OEM')}</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-xs font-black text-red-600 tabular-nums">₹${item.price}</div>
+              <button type="button"
+                      onclick="event.stopPropagation(); addToCart('${item.id}'); closeSearchDropdowns();"
+                      class="mt-0.5 px-2 py-0.5 bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 rounded text-[10px] font-bold transition">
+                + Cart
+              </button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+
+  dropdowns.forEach(d => {
+    d.innerHTML = html;
+    d.classList.remove('hidden');
+  });
+  initLucideIcons();
+}
+
+function closeSearchDropdowns() {
+  const dropdowns = [
+    document.getElementById('search-results-dropdown'),
+    document.getElementById('mobile-search-dropdown')
+  ];
+  dropdowns.forEach(d => {
+    if (d) d.classList.add('hidden');
+  });
+}
+
+function handleHeaderSearchInput(value) {
+  state.searchQuery = value;
+  syncSearchInputs(value);
+  renderActiveFiltersBanner();
+  renderSearchDropdown(value);
+  filterProducts();
+}
+
+function executeHeaderSearch(e) {
+  if (e) e.preventDefault();
+
+  const desktopInput = document.getElementById('main-search-input');
+  const mobileInput = document.getElementById('mobile-search-input');
+  const query = (state.searchQuery || (desktopInput && desktopInput.value) || (mobileInput && mobileInput.value) || '').trim();
+
+  if (!query) {
+    showToast('Type a spare part name, bike model, or SKU to search', 'info');
+    if (desktopInput && desktopInput.offsetParent !== null) desktopInput.focus();
+    else if (mobileInput) mobileInput.focus();
+    return;
+  }
+
+  // Search across entire catalog when submitting from main header search
+  state.searchQuery = query;
+  state.activeCategory = 'all';
+  state.activeBrand = 'all';
+  setupCategoryChips();
+  const brandButtons = document.querySelectorAll('.brand-pill');
+  brandButtons.forEach(b => {
+    if (b.dataset.brand === 'all') b.classList.add('active');
+    else b.classList.remove('active');
+  });
+
+  syncSearchInputs(query);
+  closeSearchDropdowns();
+  renderActiveFiltersBanner();
+  filterProducts();
+
+  const productsSection = document.getElementById('products-section');
+  if (productsSection) {
+    productsSection.scrollIntoView({ behavior: 'smooth' });
+  }
+  showToast(`Found ${state.filteredProducts.length} matching spare${state.filteredProducts.length === 1 ? '' : 's'} for "${query}"`, 'info');
+}
+
+function clearHeaderSearch() {
+  state.searchQuery = '';
+  syncSearchInputs('');
+  closeSearchDropdowns();
+  renderActiveFiltersBanner();
+  filterProducts();
+}
+
 function setupEventListeners() {
-  const searchInput = document.getElementById('main-search-input');
-  if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
-      state.searchQuery = e.target.value;
-      filterProducts();
+  const desktopInput = document.getElementById('main-search-input');
+  const mobileInput = document.getElementById('mobile-search-input');
+
+  if (desktopInput) {
+    desktopInput.addEventListener('input', (e) => handleHeaderSearchInput(e.target.value));
+    desktopInput.addEventListener('focus', (e) => {
+      if (e.target.value.trim()) renderSearchDropdown(e.target.value);
     });
   }
+
+  if (mobileInput) {
+    mobileInput.addEventListener('input', (e) => handleHeaderSearchInput(e.target.value));
+    mobileInput.addEventListener('focus', (e) => {
+      if (e.target.value.trim()) renderSearchDropdown(e.target.value);
+    });
+  }
+
+  // Close search dropdown when clicking outside
+  document.addEventListener('click', (e) => {
+    const desktopWrap = document.getElementById('desktop-search-wrapper');
+    const mobileWrap = document.getElementById('mobile-search-wrapper');
+    const insideDesktop = desktopWrap && desktopWrap.contains(e.target);
+    const insideMobile = mobileWrap && mobileWrap.contains(e.target);
+    if (!insideDesktop && !insideMobile) {
+      closeSearchDropdowns();
+    }
+  });
 
   const sortSelect = document.getElementById('sort-select');
   if (sortSelect) {
@@ -460,9 +657,10 @@ function setupEventListeners() {
     });
   }
 
-  // Close modals on Escape key
+  // Close modals & dropdowns on Escape key
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      closeSearchDropdowns();
       closeCartDrawer();
       closeWishlistDrawer();
       closeQuickView();
