@@ -1257,60 +1257,156 @@ const PRODUCTS_DATA = [
   }
 ];
 
-// Available Bike Brands & Models for the Bike Finder Widget (Expanded Indian 2-Wheeler Lineup)
+// Available Bike Brands & Models for the Bike Finder Widget (Comprehensive Indian, Classic & Global 2-Wheeler Lineup)
 const BIKE_CATALOG = {
   "Hero": {
     logo: "assets/brands/hero.svg",
     models: [
-      "Splendor Plus", "Splendor Plus XTEC", "HF Deluxe", "Passion Pro", "Glamour 125",
-      "Xtreme 125R", "Xtreme 160R", "Xpulse 200", "Karizma XMR", "Pleasure Plus", "Maestro Edge", "Destini 125"
+      "Splendor Plus", "Splendor Plus XTEC", "Splendor Pro", "Splendor iSmart", "Super Splendor",
+      "Super Splendor XTEC", "HF Deluxe", "HF 100", "CD Dawn / CD 100", "CD Deluxe",
+      "Passion Pro", "Passion Plus", "Passion XTEC", "Glamour 125", "Glamour XTEC",
+      "Xtreme 125R", "Xtreme 160R", "Xtreme 200S 4V", "Xpulse 200", "Xpulse 200 4V / Pro",
+      "Karizma R / ZMR", "Karizma XMR", "Mavrick 440", "Achiever 150", "Hunk 150",
+      "Pleasure Plus", "Maestro Edge 110 / 125", "Destini 125", "Xoom 110", "Duet"
     ]
   },
   "Honda": {
     logo: "assets/brands/honda.svg",
     models: [
-      "Activa 6G", "Activa 5G", "Activa 125", "Activa H-Smart", "Shine 125", "SP 125",
-      "Unicorn 160", "Livo 110", "Dio", "Hornet 2.0", "CB350 H'ness"
+      "Activa 6G", "Activa 5G", "Activa 4G", "Activa 3G", "Activa Old / HET",
+      "Activa 125", "Activa H-Smart", "Shine 125 (CB Shine)", "Shine 100", "SP 125", "SP 160",
+      "Unicorn 150", "Unicorn 160", "Livo 110", "CD 110 Dream", "Dream Yuga", "Dream Neo",
+      "Dio", "Dio 125", "Grazia 125", "Aviator", "Navi / Cliq", "CB Twister / Trigger",
+      "Hornet 160R", "Hornet 2.0", "CB200X / NX200", "CBR 150R / 250R",
+      "CB350 H'ness", "CB350RS", "CB300F / CB300R"
     ]
   },
   "Bajaj": {
     logo: "assets/brands/bajaj.svg",
     models: [
-      "Pulsar 150", "Pulsar N160", "Pulsar 180", "Pulsar 220F", "Pulsar NS200",
-      "Pulsar N250", "Platina 100", "CT 110X", "Avenger 160", "Dominar 400", "Chetak EV"
+      "Pulsar 125 Neon", "Pulsar NS125", "Pulsar 135 LS", "Pulsar 150", "Pulsar N150",
+      "Pulsar NS160", "Pulsar N160", "Pulsar 180", "Pulsar 200 / AS200 / RS200", "Pulsar NS200",
+      "Pulsar 220F", "Pulsar N250 / F250", "Pulsar NS400Z", "Platina 100", "Platina 110 H-Gear / ABS",
+      "CT 100", "CT 110X", "CT 125X", "Discover 100", "Discover 125", "Discover 135 / 150",
+      "Avenger Street 160", "Avenger Cruise 220", "Dominar 250", "Dominar 400",
+      "Freedom 125 CNG", "V15 / V12", "Boxer / Caliber", "Chetak EV"
     ]
   },
   "TVS": {
     logo: "assets/brands/tvs.svg",
     models: [
-      "Apache RTR 160 4V", "Apache RTR 200 4V", "Jupiter 110", "Jupiter 125",
-      "Ntorq 125", "Raider 125", "Ronin 225", "Star City Plus", "XL 100", "iQube Electric"
+      "Apache RTR 160 2V", "Apache RTR 160 4V", "Apache RTR 180", "Apache RTR 200 4V",
+      "Apache RTR 310", "Apache RR 310", "Jupiter 110", "Jupiter ZX / Classic", "Jupiter 125",
+      "Ntorq 125", "Ntorq 125 Race XP", "Raider 125", "Ronin 225", "Sport 110", "Radeon 110",
+      "Star City Plus", "Victor 110", "Phoenix 125", "Fiero 150",
+      "Scooty Pep+", "Scooty Zest 110", "Wego 110", "XL 100 Heavy Duty", "iQube Electric"
     ]
   },
   "Royal Enfield": {
     logo: "assets/brands/royalenfield.svg",
     models: [
-      "Classic 350", "Bullet 350", "Electra 350", "Hunter 350", "Meteor 350",
-      "Himalayan 411/450", "Guerrilla 450", "Interceptor 650", "Continental GT 650", "Super Meteor 650"
+      "Classic 350 UCE", "Classic 350 Reborn (J-Series)", "Classic 500",
+      "Bullet 350 Standard (Cast Iron / UCE)", "Bullet 350 New (J-Series)", "Bullet 500",
+      "Electra 350", "Hunter 350", "Meteor 350", "Thunderbird 350 / 350X", "Thunderbird 500",
+      "Himalayan 411", "Himalayan 450", "Scram 411", "Guerrilla 450", "Goan Classic 350",
+      "Interceptor 650", "Continental GT 650", "Super Meteor 650", "Shotgun 650", "Bear 650"
     ]
   },
   "Yamaha": {
     logo: "assets/brands/yamaha.svg",
     models: [
-      "R15 V3", "R15 V4", "MT-15", "FZ-S V3", "FZ-S V4", "FZ-X",
-      "Fascino 125", "RayZR 125", "Aerox 155"
+      "R15 V1 / V2", "R15 V3", "R15 V4 / R15M", "R15S", "MT-15 / MT-15 V2",
+      "FZ16 / FZ-S V1", "FZ-S V2", "FZ-S V3", "FZ-S V4", "FZ-X", "FZ25 / FZS25", "Fazer / Fazer 25",
+      "RX 100", "RX 135", "RXZ", "Crux / Alba / Libero", "Gladiator / SS 125",
+      "YBR 110 / 125", "SZ-R / SZ-RR", "Saluto 125 / RX",
+      "Fascino 125", "RayZR 125", "Alpha", "Aerox 155", "R3 / MT-03"
     ]
   },
   "Suzuki": {
     logo: "assets/brands/suzuki.svg",
     models: [
-      "Access 125", "Burgman Street 125", "Avenis 125", "Gixxer 150", "Gixxer SF 250", "V-Strom SX 250"
+      "Access 125 Old / BS4", "Access 125 BS6 / SE", "Burgman Street 125", "Avenis 125",
+      "Swish 125", "Let's 110", "Gixxer 150 / 155", "Gixxer SF 155", "Gixxer 250",
+      "Gixxer SF 250", "V-Strom SX 250", "GS150R", "Hayate / Slingshot", "Intruder 150",
+      "Max 100 / Samurai / Shogun"
     ]
   },
   "KTM": {
     logo: "assets/brands/ktm.svg",
     models: [
-      "Duke 125", "Duke 200", "Duke 250", "Duke 390", "RC 200", "RC 390", "Adventure 250", "Adventure 390"
+      "Duke 125", "Duke 200", "Duke 250", "Duke 390",
+      "RC 125", "RC 200", "RC 250", "RC 390",
+      "250 Adventure", "390 Adventure / Enduro R"
+    ]
+  },
+  "Kawasaki": {
+    logo: "assets/brands/kawasaki.svg",
+    models: [
+      "Ninja 300", "Ninja 400", "Ninja 500", "Ninja 650",
+      "Z650", "Z900", "Versys 650", "W175", "Eliminator"
+    ]
+  },
+  "Jawa / Yezdi": {
+    logo: "assets/brands/jawa.svg",
+    models: [
+      "Jawa Classic / 350", "Jawa 42", "Jawa 42 FJ", "Jawa 42 Bobber", "Jawa Perak",
+      "Yezdi Roadster", "Yezdi Scrambler", "Yezdi Adventure"
+    ]
+  },
+  "Triumph": {
+    logo: "assets/brands/triumph.svg",
+    models: [
+      "Speed 400", "Speed T4", "Scrambler 400 X",
+      "Trident 660", "Street Triple 765", "Tiger 900", "Bonneville T100 / T120"
+    ]
+  },
+  "BMW Motorrad": {
+    logo: "assets/brands/bmw.svg",
+    models: [
+      "G 310 R", "G 310 GS", "G 310 RR", "F 850 GS / F 900 GS", "S 1000 RR"
+    ]
+  },
+  "Aprilia / Vespa": {
+    logo: "assets/brands/aprilia.svg",
+    models: [
+      "Aprilia SR 125", "Aprilia SR 160", "Aprilia SXR 125 / 160", "Aprilia RS 457 / Tuono 457",
+      "Vespa ZX 125", "Vespa VXL 125 / 150", "Vespa SXL 125 / 150", "Vespa Elegante 150"
+    ]
+  },
+  "Harley-Davidson": {
+    logo: "assets/brands/harley.svg",
+    models: [
+      "Harley-Davidson X440", "Street 750 / Street Rod", "Iron 883", "Nightster / Sportster S"
+    ]
+  },
+  "Mahindra": {
+    logo: "assets/brands/mahindra.svg",
+    models: [
+      "Centuro 110", "Gusto 110", "Gusto 125", "Mojo 300", "Rodeo RZ / Duro DZ"
+    ]
+  },
+  "Benelli / Keeway": {
+    logo: "assets/brands/benelli.svg",
+    models: [
+      "Imperiale 400", "TRK 251", "TRK 502 / 502X", "Leoncino 500", "Keeway SR125 / V302C"
+    ]
+  },
+  "Ather Energy": {
+    logo: "assets/brands/ather.svg",
+    models: [
+      "Ather 450X", "Ather 450S", "Ather 450 Apex", "Ather Rizta"
+    ]
+  },
+  "Ola Electric": {
+    logo: "assets/brands/ola.svg",
+    models: [
+      "Ola S1 Pro", "Ola S1 Air", "Ola S1 X", "Ola Roadster X"
+    ]
+  },
+  "Revolt / Hero Electric": {
+    logo: "assets/brands/ev.svg",
+    models: [
+      "Revolt RV400", "Revolt RV1", "Hero Electric Optima CX", "Hero Electric NYX", "Vida V1 / V2"
     ]
   }
 };

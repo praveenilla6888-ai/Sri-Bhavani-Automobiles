@@ -83,13 +83,22 @@ function filterProducts() {
   // Bike Filter (Brand & Model)
   if (state.bikeFilter.model) {
     const selectedModel = state.bikeFilter.model.toLowerCase();
+    // Extract meaningful model tokens (e.g., "classic 350", "r15 v4", "activa", "shine 125")
+    const strippedParens = selectedModel.replace(/\([^)]*\)/g, ' ').trim();
+    const slashParts = strippedParens.split('/').map(s => s.trim()).filter(s => s.length >= 2);
+    const modelBase = (slashParts[0] || strippedParens).replace(/\b(old|new|standard|bs3|bs4|bs6|se|xtec|reborn|j-series|heavy duty|pro)\b/g, ' ').replace(/\s+/g, ' ').trim();
+
     const isExactMatch = (p) => p.compatibleModels.some(model => {
       const m = model.toLowerCase();
-      return m.includes(selectedModel) || selectedModel.includes(m);
+      if (m.includes(selectedModel) || selectedModel.includes(m)) return true;
+      if (slashParts.some(sp => sp.length >= 3 && (m.includes(sp) || sp.includes(m)))) return true;
+      if (modelBase.length >= 4 && (m.includes(modelBase) || modelBase.includes(m))) return true;
+      return false;
     });
     const isUniversalMatch = (p) =>
       p.compatibleModels.includes("Universal For All Riders") ||
       p.compatibleModels.includes("Universal For All Chain Bikes") ||
+      p.compatibleModels.includes("All Bikes") ||
       p.brand === 'Universal';
 
     result = result.filter(p => isExactMatch(p) || isUniversalMatch(p));
@@ -103,6 +112,7 @@ function filterProducts() {
       p.brand === 'Universal' ||
       p.compatibleModels.some(m => brandModels.some(bm => bm.includes(m.toLowerCase()) || m.toLowerCase().includes(bm)))
     );
+    result.sort((a, b) => (a.brand === selectedBrand ? -1 : 1) - (b.brand === selectedBrand ? -1 : 1));
   }
 
   // Search Query
@@ -281,18 +291,28 @@ function renderProducts() {
 function setupBikeFinderDropdowns() {
   const brandSelect = document.getElementById('finder-brand');
   const modelSelect = document.getElementById('finder-model');
+  const statsLabel = document.getElementById('bike-finder-coverage');
 
   if (!brandSelect || !modelSelect) return;
 
-  // Populate Brands
-  brandSelect.innerHTML = `<option value="">-- Choose Bike / Scooter Brand --</option>` +
-    Object.keys(BIKE_CATALOG).map(brand => `<option value="${brand}">${brand}</option>`).join('');
+  const brandNames = Object.keys(BIKE_CATALOG);
+  const totalModels = brandNames.reduce((sum, b) => sum + (BIKE_CATALOG[b].models?.length || 0), 0);
+  if (statsLabel) {
+    statsLabel.textContent = `Covers ${brandNames.length} Brands & ${totalModels}+ Bike / Scooter Models`;
+  }
+
+  // Populate Brands with model counts
+  brandSelect.innerHTML = `<option value="">-- Choose Bike / Scooter Brand (${brandNames.length} Brands) --</option>` +
+    brandNames.map(brand => {
+      const count = BIKE_CATALOG[brand].models.length;
+      return `<option value="${brand}">${brand} (${count} models)</option>`;
+    }).join('');
 
   brandSelect.addEventListener('change', (e) => {
     const selectedBrand = e.target.value;
     if (selectedBrand && BIKE_CATALOG[selectedBrand]) {
       modelSelect.disabled = false;
-      modelSelect.innerHTML = `<option value="">-- Select Specific Model --</option>` +
+      modelSelect.innerHTML = `<option value="">-- All ${selectedBrand} Models (or pick variant) --</option>` +
         BIKE_CATALOG[selectedBrand].models.map(model => `<option value="${model}">${model}</option>`).join('');
     } else {
       modelSelect.disabled = true;
@@ -357,6 +377,8 @@ function renderActiveFiltersBanner() {
       parts.push(`Search: <strong class="text-red-700">"${escapeHtml(state.searchQuery.trim())}"</strong>`);
     }
 
+    const waQuery = encodeURIComponent(`Hi Sri Bhavani Automobiles, I need genuine OEM spare parts for ${state.bikeFilter.brand} ${state.bikeFilter.model || ''}`.trim());
+
     banner.innerHTML = `
       <div class="bg-red-50 border border-red-200 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-sm">
         <div class="flex items-center gap-2">
@@ -365,7 +387,8 @@ function renderActiveFiltersBanner() {
             Filtered for: ${parts.join(' <span class="text-slate-400 mx-1">•</span> ')}
           </span>
         </div>
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-3 flex-wrap">
+          ${hasBike ? `<a href="https://wa.me/${BUSINESS_PHONE}?text=${waQuery}" target="_blank" class="text-xs text-emerald-700 hover:underline font-bold flex items-center gap-1"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Request Specific OEM Part</a>` : ''}
           ${hasSearch ? `<button onclick="clearHeaderSearch()" class="text-xs text-red-600 hover:text-red-800 font-bold underline flex items-center gap-1"><i data-lucide="x" class="w-3.5 h-3.5"></i> Clear Search</button>` : ''}
           ${hasBike ? `<button onclick="clearBikeFilter()" class="text-xs text-red-600 hover:text-red-800 font-bold underline flex items-center gap-1"><i data-lucide="x" class="w-3.5 h-3.5"></i> Clear Bike</button>` : ''}
         </div>
