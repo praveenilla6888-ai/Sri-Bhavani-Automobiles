@@ -29,12 +29,12 @@ test.after(async () => {
   }
 });
 
-test('GET /api/health returns healthy service & 138 seeded products', async () => {
+test('GET /api/health returns healthy service & 184 seeded products', async () => {
   const res = await fetch(`${baseUrl}/api/health`);
   assert.equal(res.status, 200);
   const data = await res.json();
   assert.equal(data.status, 'ok');
-  assert.equal(data.counts.products, 138);
+  assert.equal(data.counts.products, 184);
   assert.ok(data.counts.orders >= 5);
   assert.ok(data.counts.mechanics >= 2);
 });
@@ -43,7 +43,7 @@ test('GET /api/products supports filtering by category and search query', async 
   const resAll = await fetch(`${baseUrl}/api/products`);
   assert.equal(resAll.status, 200);
   const all = await resAll.json();
-  assert.equal(all.products.length, 138);
+  assert.equal(all.products.length, 184);
 
   const resFiltered = await fetch(`${baseUrl}/api/products?q=Motul`);
   const filtered = await resFiltered.json();
@@ -188,7 +188,7 @@ test('POST/GET /api/inquiries, /api/mechanics & /api/dashboard/summary work end-
   const summaryRes = await fetch(`${baseUrl}/api/dashboard/summary`);
   assert.equal(summaryRes.status, 200);
   const summary = await summaryRes.json();
-  assert.equal(summary.totalSkus, 138);
+  assert.equal(summary.totalSkus, 184);
   assert.ok(summary.inquiriesCount >= 1);
   assert.ok(summary.mechanicsCount >= 3);
 });

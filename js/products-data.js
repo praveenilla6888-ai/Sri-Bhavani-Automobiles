@@ -3082,6 +3082,938 @@ const PRODUCTS_DATA = [
       "Model": "Pirelli Angel City (CT)",
       "Type": "Tubeless Sports Touring"
     }
+  },
+  // ==========================================
+  // FRONT VISORS & WINDSCREENS (All Major 2-Wheelers)
+  // ==========================================
+  {
+    id: "sba-acc-006",
+    name: "Hero Splendor Plus OEM Matte Black Headlight Visor",
+    brand: "Hero",
+    category: "Accessories",
+    partNumber: "HMC-VIS-SPLP",
+    compatibleModels: ["Splendor Plus", "Splendor Pro", "HF Deluxe", "CD Deluxe"],
+    price: 420,
+    mrp: 580,
+    stock: 34,
+    badge: "Hero Body Fit",
+    isGenuine: true,
+    image: "images/products/sba-acc-006.jpg",
+    description: "Factory-spec matte black ABS headlight visor cowl with precision side-mounting grommet slots and silver graphic stripes for Hero Splendor series.",
+    specs: {
+      "Type": "Front Headlight Visor",
+      "Material": "Virgin High-Impact ABS",
+      "Finish": "Matte Black"
+    }
+  },
+  {
+    id: "sba-acc-007",
+    name: "Hero HF Deluxe / Splendor Glossy Black Front Visor with Silver Graphics",
+    brand: "Hero",
+    category: "Accessories",
+    partNumber: "HMC-VIS-HFDX",
+    compatibleModels: ["Splendor Plus", "Splendor Plus XTEC", "HF Deluxe", "Passion Pro"],
+    price: 490,
+    mrp: 650,
+    stock: 28,
+    badge: "OEM Paint Finish",
+    isGenuine: true,
+    image: "images/products/sba-acc-007.jpg",
+    description: "PU-clear-coated glossy black front headlight mask with factory silver side decals and heavy-duty mounting bosses for Hero commuters.",
+    specs: {
+      "Type": "Front Headlight Visor",
+      "Material": "UV-Coated ABS Plastic",
+      "Finish": "Glossy Black + Silver"
+    }
+  },
+  {
+    id: "sba-acc-008",
+    name: "Honda CB Shine 125 / SP 125 Headlight Cowl Visor (Black-Red)",
+    brand: "Honda",
+    category: "Accessories",
+    partNumber: "HON-VIS-SHN125",
+    compatibleModels: ["CB Shine 125", "Shine BS6", "SP 125", "CB Unicorn 150"],
+    price: 680,
+    mrp: 890,
+    stock: 24,
+    badge: "Exact Cowl Fit",
+    isGenuine: true,
+    image: "images/products/sba-acc-008.jpg",
+    description: "Aerodynamic front headlight mask visor with metallic black-and-red racing graphics and integrated lower wind deflector for Honda Shine commuters.",
+    specs: {
+      "Type": "Front Headlight Visor",
+      "Material": "ABS Injection Molded",
+      "Finish": "Black & Red Decals"
+    }
+  },
+  {
+    id: "sba-acc-009",
+    name: "Honda Activa 6G / 125 BS6 Matte Black Handlebar Headlight Visor",
+    brand: "Honda",
+    category: "Accessories",
+    partNumber: "HON-VIS-ACT6G",
+    compatibleModels: ["Activa 6G", "Activa 125 BS6", "Activa 5G", "Grazia"],
+    price: 380,
+    mrp: 520,
+    stock: 40,
+    badge: "Activa Top Seller",
+    isGenuine: true,
+    image: "images/products/sba-acc-009.jpg",
+    description: "Precision-molded scooter upper handlebar headlight cowl with original snap-lock clips for crack-free replacement on Honda Activa 6G & 125.",
+    specs: {
+      "Type": "Scooter Headlight Visor",
+      "Material": "ABS Polymer",
+      "Finish": "Matte Black"
+    }
+  },
+  {
+    id: "sba-acc-010",
+    name: "Bajaj Pulsar 150 / 180 / 220F Headlight Fairing Mask & Visor Kit",
+    brand: "Bajaj",
+    category: "Accessories",
+    partNumber: "BAJ-VIS-P150",
+    compatibleModels: ["Pulsar 150", "Pulsar 180", "Pulsar 125 Neon", "Pulsar 220F"],
+    price: 850,
+    mrp: 1150,
+    stock: 22,
+    badge: "Complete Mask + Glass",
+    isGenuine: true,
+    image: "images/products/sba-acc-010.jpg",
+    description: "Full Pulsar wolf-eyed front cowl housing pre-fitted with smoked windscreen visor for fast bolt-on restoration.",
+    specs: {
+      "Type": "Fairing Mask + Visor",
+      "Material": "ABS Cowl + Polycarbonate",
+      "Finish": "Glossy Black"
+    }
+  },
+  {
+    id: "sba-acc-011",
+    name: "Bajaj Pulsar 150 / 180 Unbreakable Smoked Bubble Windscreen Visor",
+    brand: "Bajaj",
+    category: "Accessories",
+    partNumber: "BAJ-VIS-P150B",
+    compatibleModels: ["Pulsar 150", "Pulsar 180", "Pulsar 200 DTSi", "Avenger"],
+    price: 320,
+    mrp: 450,
+    stock: 36,
+    badge: "Shatterproof Glass",
+    isGenuine: false,
+    image: "images/products/sba-acc-011.jpg",
+    description: "Tinted dark-smoke upper bubble windshield screen with pre-drilled OEM screw holes for Pulsar 150/180 wolf cowls.",
+    specs: {
+      "Type": "Bubble Windscreen Visor",
+      "Material": "Unbreakable Acrylic",
+      "Finish": "Dark Smoke"
+    }
+  },
+  {
+    id: "sba-acc-012",
+    name: "Bajaj Pulsar NS200 / NS160 Front Upper ABS Visor Fairing",
+    brand: "Bajaj",
+    category: "Accessories",
+    partNumber: "BAJ-VIS-NS200",
+    compatibleModels: ["Pulsar NS200", "Pulsar NS160", "Pulsar NS125", "Pulsar AS200"],
+    price: 495,
+    mrp: 680,
+    stock: 25,
+    badge: "Naked Sport Spec",
+    isGenuine: true,
+    image: "images/products/sba-acc-012.jpg",
+    description: "Stealth matte-black upper speedometer cowl visor designed to match factory Bajaj Pulsar NS160 and NS200 streetfighter contours.",
+    specs: {
+      "Type": "Front Upper Visor",
+      "Material": "OEM-Grade ABS",
+      "Finish": "Stealth Matte Black"
+    }
+  },
+  {
+    id: "sba-acc-013",
+    name: "TVS Apache RTR 160 / 180 / 200 4V Front Windscreen Visor",
+    brand: "TVS",
+    category: "Accessories",
+    partNumber: "TVS-VIS-RTR160",
+    compatibleModels: ["Apache RTR 160", "Apache RTR 160 4V", "Apache RTR 180", "Apache RTR 200 4V"],
+    price: 360,
+    mrp: 490,
+    stock: 30,
+    badge: "RTR Racing Trim",
+    isGenuine: true,
+    image: "images/products/sba-acc-013.jpg",
+    description: "Sporty matte-black front flyscreen visor above the meter console reducing chest windblast on TVS Apache RTR series.",
+    specs: {
+      "Type": "Meter Windscreen Visor",
+      "Material": "Reinforced ABS",
+      "Finish": "Matte Black"
+    }
+  },
+  {
+    id: "sba-acc-014",
+    name: "Yamaha R15 V3 / V4 / MT-15 Double-Bubble Racing Windscreen",
+    brand: "Yamaha",
+    category: "Accessories",
+    partNumber: "YAM-VIS-R15V3",
+    compatibleModels: ["R15 V3", "R15 V4", "R15S", "Suzuki Gixxer SF"],
+    price: 690,
+    mrp: 950,
+    stock: 20,
+    badge: "Aero Double-Bubble",
+    isGenuine: false,
+    image: "images/products/sba-acc-014.jpg",
+    description: "Track-inspired double-bubble smoked racing windscreen engineered for sleek helmet-tuck airflow protection on Yamaha R15 V3 & V4.",
+    specs: {
+      "Type": "Racing Windscreen",
+      "Material": "3mm Optical Polycarbonate",
+      "Finish": "Deep Gloss Smoke"
+    }
+  },
+  {
+    id: "sba-acc-015",
+    name: "Royal Enfield Himalayan 411 / 450 Genuine Clear Touring Windscreen",
+    brand: "Royal Enfield",
+    category: "Accessories",
+    partNumber: "RE-VIS-HIM450",
+    compatibleModels: ["Himalayan 411", "Himalayan 450", "Scram 411"],
+    price: 1850,
+    mrp: 2250,
+    stock: 15,
+    badge: "RE Genuine GMA",
+    isGenuine: true,
+    image: "images/products/sba-acc-015.jpg",
+    description: "Tall highway adventure touring windscreen in crystal-clear hard-coated polycarbonate engineered for fatigue-free long rides.",
+    specs: {
+      "Type": "ADV Touring Windscreen",
+      "Material": "Hard-Coated Polycarbonate",
+      "Finish": "Crystal Clear"
+    }
+  },
+  {
+    id: "sba-acc-016",
+    name: "Royal Enfield Classic 350 / Interceptor / Hunter 350 Smoked Tall Windshield",
+    brand: "Royal Enfield",
+    category: "Accessories",
+    partNumber: "RE-VIS-INT650",
+    compatibleModels: ["Classic 350", "Meteor 350", "Hunter 350", "Interceptor 650", "Jawa 42"],
+    price: 1950,
+    mrp: 2490,
+    stock: 14,
+    badge: "Cruiser Touring V2",
+    isGenuine: false,
+    image: "images/products/sba-acc-016.webp",
+    description: "Heavy-duty V2 tall smoked touring windshield with matte-black cowl mount that bolts directly onto round headlight brackets.",
+    specs: {
+      "Type": "Round-Headlight Windshield",
+      "Material": "4mm Acrylic + Steel Brackets",
+      "Finish": "Light Smoke + Matte Base"
+    }
+  },
+  {
+    id: "sba-acc-017",
+    name: "KTM Duke 200 / 250 / 390 Smoked Touring Windscreen Shield",
+    brand: "KTM",
+    category: "Accessories",
+    partNumber: "KTM-VIS-D390",
+    compatibleModels: ["Duke 200", "Duke 250", "Duke 390", "Duke 125"],
+    price: 1290,
+    mrp: 1690,
+    stock: 16,
+    badge: "KTM Streetfighter",
+    isGenuine: false,
+    image: "images/products/sba-acc-017.jpg",
+    description: "Angular smoked polycarbonate touring visor with vibration-free fork stay mounting tailored for KTM Duke LED and halogen headlights.",
+    specs: {
+      "Type": "Naked Touring Visor",
+      "Material": "Smoked Acrylic + Stay Kit",
+      "Finish": "Smoked Black"
+    }
+  },
+  // ==========================================
+  // FRONT FENDERS & MUDGUARDS (All Brands & Models)
+  // ==========================================
+  {
+    id: "sba-acc-018",
+    name: "Hero Splendor Plus / HF Deluxe BS6 Glossy Black Front Mudguard",
+    brand: "Hero",
+    category: "Accessories",
+    partNumber: "HMC-FMG-SPL6",
+    compatibleModels: ["Splendor Plus", "Splendor Plus XTEC", "HF Deluxe", "Passion Plus"],
+    price: 440,
+    mrp: 590,
+    stock: 32,
+    badge: "Hero OEM Spec",
+    isGenuine: true,
+    image: "images/products/sba-acc-018.jpg",
+    description: "High-gloss UV-stabilized ABS front wheel mudguard with reinforced fork mounting bridge for BS4 & BS6 Hero Splendor models.",
+    specs: {
+      "Type": "Front Fender / Mudguard",
+      "Material": "High-Impact ABS",
+      "Finish": "Factory Gloss Black"
+    }
+  },
+  {
+    id: "sba-acc-019",
+    name: "Honda CB Shine 125 / SP 125 BS6 Metallic Front Fender",
+    brand: "Honda",
+    category: "Accessories",
+    partNumber: "HON-FMG-SHN6",
+    compatibleModels: ["CB Shine 125", "Shine BS6", "SP 125", "CB Unicorn 160"],
+    price: 590,
+    mrp: 780,
+    stock: 26,
+    badge: "Metallic Paint Match",
+    isGenuine: true,
+    image: "images/products/sba-acc-019.jpg",
+    description: "Factory-contoured front mudguard with telescopic fork mounting recesses and dual-tone black mud extension for Honda Shine BS6 & SP 125.",
+    specs: {
+      "Type": "Front Fender / Mudguard",
+      "Material": "Virgin ABS Polymer",
+      "Finish": "Metallic Blue / Black"
+    }
+  },
+  {
+    id: "sba-acc-020",
+    name: "Honda Activa 6G / 5G Red Front Nose Mudguard Fender",
+    brand: "Honda",
+    category: "Accessories",
+    partNumber: "HON-FMG-ACT6",
+    compatibleModels: ["Activa 6G", "Activa 5G", "Activa 125 BS6", "Dio 110"],
+    price: 620,
+    mrp: 820,
+    stock: 25,
+    badge: "Activa Exact Match",
+    isGenuine: true,
+    image: "images/products/sba-acc-020.jpg",
+    description: "Pearl Rebel Red glossy front mudguard designed with factory lower fork alignment lugs for Honda Activa 5G/6G scooters.",
+    specs: {
+      "Type": "Scooter Front Mudguard",
+      "Material": "Heavy ABS",
+      "Finish": "Pearl Metallic Red"
+    }
+  },
+  {
+    id: "sba-acc-021",
+    name: "Bajaj Pulsar 150 / 125 DTS-i Dual-Tone Black Front Mudguard",
+    brand: "Bajaj",
+    category: "Accessories",
+    partNumber: "BAJ-FMG-P150",
+    compatibleModels: ["Pulsar 150", "Pulsar 125", "Pulsar 180", "Platina 110"],
+    price: 650,
+    mrp: 860,
+    stock: 30,
+    badge: "Pulsar DTS-i Spec",
+    isGenuine: true,
+    image: "images/products/sba-acc-021.jpg",
+    description: "Two-piece sculpted front fender featuring matte-black nose tip and gloss-black centre arch with inner steel stiffener fitment.",
+    specs: {
+      "Type": "Front Mudguard",
+      "Material": "ABS + Matte Texture",
+      "Finish": "Dual-Tone Black"
+    }
+  },
+  {
+    id: "sba-acc-022",
+    name: "Bajaj Pulsar NS200 / NS160 Aero Dual-Tone Front Fender",
+    brand: "Bajaj",
+    category: "Accessories",
+    partNumber: "BAJ-FMG-NS200",
+    compatibleModels: ["Pulsar NS200", "Pulsar NS160", "Pulsar NS125", "Dominar 250"],
+    price: 820,
+    mrp: 1090,
+    stock: 21,
+    badge: "Fork-Protector Design",
+    isGenuine: true,
+    image: "images/products/sba-acc-022.jpg",
+    description: "Aggressive Pulsar NS series front fender with integrated lower fork-tube leg guards and red accent graphic trim.",
+    specs: {
+      "Type": "Aero Front Fender",
+      "Material": "High-Grade ABS",
+      "Finish": "Charcoal Grey / Red Accent"
+    }
+  },
+  {
+    id: "sba-acc-023",
+    name: "TVS Apache RTR 160 / 180 / 200 Pearl White Racing Front Mudguard",
+    brand: "TVS",
+    category: "Accessories",
+    partNumber: "TVS-FMG-RTR",
+    compatibleModels: ["Apache RTR 160", "Apache RTR 160 4V", "Apache RTR 180", "Apache RTR 200 4V"],
+    price: 640,
+    mrp: 850,
+    stock: 24,
+    badge: "TVS Racing Stripes",
+    isGenuine: true,
+    image: "images/products/sba-acc-023.jpg",
+    description: "Aero-sharp front mudguard finished in pearl white with TVS Racing red & black central stripe graphics for Apache RTR bikes.",
+    specs: {
+      "Type": "Front Racing Fender",
+      "Material": "Flexible ABS",
+      "Finish": "Pearl White + Red Decal"
+    }
+  },
+  {
+    id: "sba-acc-024",
+    name: "TVS Jupiter 110 / Ntorq 125 Matte Black Front Nose Apron Fender",
+    brand: "TVS",
+    category: "Accessories",
+    partNumber: "TVS-FMG-JUP",
+    compatibleModels: ["Jupiter", "Jupiter 125", "Ntorq 125", "Access 125"],
+    price: 790,
+    mrp: 1050,
+    stock: 19,
+    badge: "Scooter Front Shield",
+    isGenuine: true,
+    image: "images/products/sba-acc-024.jpg",
+    description: "Factory-sculpted front body nose shield and fender cover with number-plate bolt bosses for TVS Jupiter scooters.",
+    specs: {
+      "Type": "Scooter Front Apron/Fender",
+      "Material": "ABS Polymer",
+      "Finish": "Glossy / Piano Black"
+    }
+  },
+  {
+    id: "sba-acc-025",
+    name: "Hero Passion / Glamour / Splendor Heavy-Duty Black Steel Front Mudguard",
+    brand: "Hero",
+    category: "Accessories",
+    partNumber: "HMC-FMG-STL",
+    compatibleModels: ["Splendor Pro", "Passion Pro", "Glamour 125", "Super Splendor"],
+    price: 520,
+    mrp: 690,
+    stock: 26,
+    badge: "Pressed Steel Body",
+    isGenuine: true,
+    image: "images/products/sba-acc-025.jpg",
+    description: "Heavy-gauge cold-rolled steel front mudguard oven-baked in glossy black paint for rural and commercial commuter durability.",
+    specs: {
+      "Type": "Steel Front Mudguard",
+      "Material": "Heavy-Gauge Pressed Steel",
+      "Finish": "Oven-Baked Gloss Black"
+    }
+  },
+  {
+    id: "sba-acc-026",
+    name: "KTM Duke / RC 125-390 & Yamaha MT-15 Front USD Fork Fender",
+    brand: "KTM",
+    category: "Accessories",
+    partNumber: "KTM-FMG-DUKE",
+    compatibleModels: ["Duke 200", "Duke 390", "RC 200", "Yamaha MT-15", "Suzuki Gixxer"],
+    price: 740,
+    mrp: 980,
+    stock: 18,
+    badge: "USD Fork Fitment",
+    isGenuine: false,
+    image: "images/products/sba-acc-026.jpg",
+    description: "Compact wrap-around front mudguard shielding inverted USD fork seals from stone chips and monsoon road spray.",
+    specs: {
+      "Type": "Sport Front Fender",
+      "Material": "PP / ABS Blend",
+      "Finish": "Textured Matte Finish"
+    }
+  },
+  {
+    id: "sba-acc-027",
+    name: "Royal Enfield Classic 350 / Hunter Genuine Steel Front Mudguard (RAG00136)",
+    brand: "Royal Enfield",
+    category: "Accessories",
+    partNumber: "RAG00136-FMG",
+    compatibleModels: ["Classic 350", "Bullet 350", "Electra 350", "Hunter 350", "Meteor 350"],
+    price: 1950,
+    mrp: 2250,
+    stock: 12,
+    badge: "RE Genuine Steel",
+    isGenuine: true,
+    image: "images/products/sba-acc-027.jpg",
+    description: "Original Royal Enfield metallic black pressed-steel front mudguard assembly with factory riveted stay brackets.",
+    specs: {
+      "Type": "Genuine Front Fender Assembly",
+      "Material": "Heavy Pressed Steel",
+      "Finish": "Metallic Gloss Black"
+    }
+  },
+  // ==========================================
+  // BACK / REAR FENDERS, MUDGUARDS & TYRE HUGGERS
+  // ==========================================
+  {
+    id: "sba-acc-028",
+    name: "Hero Splendor / HF Deluxe Rear Mudflap Fender with Red Reflector",
+    brand: "Hero",
+    category: "Accessories",
+    partNumber: "HMC-RMG-SPL",
+    compatibleModels: ["Splendor Plus", "HF Deluxe", "Passion Pro", "Platina 100"],
+    price: 220,
+    mrp: 320,
+    stock: 48,
+    badge: "With Rear Reflector",
+    isGenuine: true,
+    image: "images/products/sba-acc-028.jpg",
+    description: "Flexible rear lower mudflap extension with integrated red prismatic safety reflector and stainless bolt slot for Hero commuters.",
+    specs: {
+      "Type": "Rear Mudflap Fender",
+      "Material": "Unbreakable PP Polymer",
+      "Feature": "Built-in Red Reflector"
+    }
+  },
+  {
+    id: "sba-acc-029",
+    name: "Yamaha R15 V3 / V4 / MT-15 & FZ Rear Tyre Hugger Fender",
+    brand: "Yamaha",
+    category: "Accessories",
+    partNumber: "YAM-RMG-R15",
+    compatibleModels: ["R15 V3", "R15 V4", "R15M", "MT-15", "FZ-S V3"],
+    price: 590,
+    mrp: 820,
+    stock: 25,
+    badge: "R15 / MT-15 Exact Fit",
+    isGenuine: false,
+    image: "images/products/sba-acc-029.jpg",
+    description: "Dual-side swingarm-mounted rear wheel hugger keeping mud spray off pillion seats and taillights on Yamaha performance bikes.",
+    specs: {
+      "Type": "Rear Tyre Hugger",
+      "Material": "Heavy ABS + Steel Stays",
+      "Finish": "Carbon Texture Black"
+    }
+  },
+  {
+    id: "sba-acc-030",
+    name: "Bajaj Pulsar / Apache / Gixxer Universal Dual-Clamp Rear Tyre Hugger",
+    brand: "Universal",
+    category: "Accessories",
+    partNumber: "UNI-RMG-HUG",
+    compatibleModels: ["Pulsar NS200", "Apache RTR 160 4V", "Yamaha FZ-S", "Suzuki Gixxer 155", "Raider 125"],
+    price: 560,
+    mrp: 790,
+    stock: 30,
+    badge: "Universal Dual-Arm",
+    isGenuine: false,
+    image: "images/products/sba-acc-030.jpg",
+    description: "Adjustable heavy-gauge powder-coated steel dual brackets included; blocks rear-wheel water spray cleanly on 130–160mm tyres.",
+    specs: {
+      "Type": "Rear Mudguard Hugger",
+      "Material": "PP Guard + Metal Clamps",
+      "Tyre Fitment": "17-inch Rear Wheels"
+    }
+  },
+  {
+    id: "sba-acc-031",
+    name: "KTM Duke 200 / 250 / 390 & Husqvarna Metal-Stay Rear Mudguard Hugger",
+    brand: "KTM",
+    category: "Accessories",
+    partNumber: "KTM-RMG-GEN3",
+    compatibleModels: ["Duke 200", "Duke 250", "Duke 390", "Dominar 400"],
+    price: 950,
+    mrp: 1250,
+    stock: 16,
+    badge: "Heavy Steel Hoop",
+    isGenuine: false,
+    image: "images/products/sba-acc-031.jpg",
+    description: "Tubular steel-hoop reinforced rear tyre hugger shielding monoshock and rider back on KTM Duke and Dominar motorcycles.",
+    specs: {
+      "Type": "Reinforced Rear Hugger",
+      "Material": "Tubular Steel + PP Shield",
+      "Finish": "Matte Texture Black"
+    }
+  },
+  {
+    id: "sba-acc-032",
+    name: "Hero Xpulse 200 / 210 & Adv Bikes Heavy-Duty Rear Wheel Hugger",
+    brand: "Hero",
+    category: "Accessories",
+    partNumber: "HMC-RMG-XPLS",
+    compatibleModels: ["Xpulse 200", "Xpulse 200 4V", "Himalayan 411", "Yezdi Adventure"],
+    price: 890,
+    mrp: 1190,
+    stock: 15,
+    badge: "ADV Off-Road Tough",
+    isGenuine: false,
+    image: "images/products/sba-acc-032.jpg",
+    description: "High-clearance adventure rear wheel mudguard hugging knobby 17/18-inch dual-sport tyres without mud clogging.",
+    specs: {
+      "Type": "ADV Rear Wheel Hugger",
+      "Material": "Impact-Resistant Polymer",
+      "Finish": "Matte Off-Road Black"
+    }
+  },
+  {
+    id: "sba-acc-033",
+    name: "Royal Enfield Classic 350 Reborn Rear Rubber Mud Flap with Silencer Cut",
+    brand: "Royal Enfield",
+    category: "Accessories",
+    partNumber: "RE-RMG-REBORN",
+    compatibleModels: ["Classic 350", "Meteor 350", "Bullet 350", "Jawa 42"],
+    price: 280,
+    mrp: 390,
+    stock: 36,
+    badge: "Silencer Exhaust Hole",
+    isGenuine: false,
+    image: "images/products/sba-acc-033.jpg",
+    description: "Thick vulcanized rear mudguard rubber flap with stainless grommet silencer clearance ring and studded edge trim.",
+    specs: {
+      "Type": "Rear Mud Flap",
+      "Material": "Heavy Vulcanized Rubber",
+      "Feature": "Chrome Silencer Ring"
+    }
+  },
+  {
+    id: "sba-acc-034",
+    name: "Royal Enfield Guerrilla 450 / Himalayan 450 Rear Mudguard Extender",
+    brand: "Royal Enfield",
+    category: "Accessories",
+    partNumber: "KXA00494-RMG",
+    compatibleModels: ["Himalayan 450", "Guerrilla 450", "Scram 411"],
+    price: 850,
+    mrp: 1050,
+    stock: 14,
+    badge: "RE Genuine KXA00494",
+    isGenuine: true,
+    image: "images/products/sba-acc-034.jpg",
+    description: "Genuine GMA glass-fibre reinforced nylon rear mudguard extender with built-in rear reflector and stainless mounting screws.",
+    specs: {
+      "Type": "OEM Rear Fender Extender",
+      "Material": "Glass-Fibre Reinforced Nylon",
+      "Feature": "Circular Reflector"
+    }
+  },
+  {
+    id: "sba-acc-035",
+    name: "Honda CB300R / Hornet 2.0 / R15 Sport Tail-Tidy Rear Fender Bracket",
+    brand: "Honda",
+    category: "Accessories",
+    partNumber: "HON-RMG-TT300",
+    compatibleModels: ["Hornet 2.0", "CB300R", "CB200X", "R15 V4", "Suzuki Gixxer 250"],
+    price: 1190,
+    mrp: 1550,
+    stock: 14,
+    badge: "Laser-Cut Steel",
+    isGenuine: false,
+    image: "images/products/sba-acc-035.jpg",
+    description: "Rust-proof CNC powder-coated rear fender eliminator bracket supporting OEM indicators and LED number plate light.",
+    specs: {
+      "Type": "Rear Tail-Tidy Fender",
+      "Material": "2.5mm MS Powder-Coated",
+      "Finish": "Satin Black"
+    }
+  },
+  {
+    id: "sba-acc-036",
+    name: "Honda Activa 5G / 6G / Dio Gloss Black Outer Body Fender Guard",
+    brand: "Honda",
+    category: "Accessories",
+    partNumber: "HON-RMG-ACTB",
+    compatibleModels: ["Activa 5G", "Activa 6G", "Activa 125", "Dio 110"],
+    price: 580,
+    mrp: 760,
+    stock: 24,
+    badge: "Scooter OEM Body",
+    isGenuine: true,
+    image: "images/products/sba-acc-036.jpg",
+    description: "Factory gloss-black outer wheel fender shell designed with exact bolt bosses for Honda Activa 5G, 6G and 125 scooters.",
+    specs: {
+      "Type": "Scooter Wheel Fender",
+      "Material": "PU Painted ABS",
+      "Finish": "Glossy Pearl Black"
+    }
+  },
+  {
+    id: "sba-acc-037",
+    name: "Hero Genuine Xtreme 160R / Glamour Rear Tyre Hugger Kit (K80805ABZA)",
+    brand: "Hero",
+    category: "Accessories",
+    partNumber: "K80805ABZA000S",
+    compatibleModels: ["Xtreme 160R", "Xtreme 160R 4V", "Glamour XTEC", "SP 125"],
+    price: 435,
+    mrp: 495,
+    stock: 22,
+    badge: "Hero Genuine Box",
+    isGenuine: true,
+    image: "images/products/sba-acc-037.jpg",
+    description: "Complete Hero MotoCorp Genuine Parts rear hugger fender assembly supplied with LH/RH steel stay brackets and flange bolts.",
+    specs: {
+      "Type": "OEM Rear Tyre Hugger Kit",
+      "Includes": "Hugger + 3 Metal Stays + Bolts",
+      "Finish": "Embossed Matte Black"
+    }
+  },
+  // ==========================================
+  // ALL MODELS BIKE & SCOOTER INDICATORS / BLINKERS
+  // ==========================================
+  {
+    id: "sba-ele-030",
+    name: "Hero / Bajaj Universal Flexible Amber 3-LED Stalk Indicator (Set of 4)",
+    brand: "Universal",
+    category: "Electricals",
+    partNumber: "UNI-IND-3LED4",
+    compatibleModels: ["Splendor Plus", "Pulsar 150", "Passion Pro", "CB Shine 125", "Discover 125"],
+    price: 340,
+    mrp: 480,
+    stock: 45,
+    badge: "Bendable Rubber Neck",
+    isGenuine: false,
+    image: "images/products/sba-ele-030.jpg",
+    description: "Complete set of 4 waterproof amber 3-LED turn signal indicators with shock-absorbing flexible rubber stalks to prevent snap breakage.",
+    specs: {
+      "Voltage": "12V DC (3 High-Bright LEDs)",
+      "Pack Size": "Set of 4 (Front + Rear)",
+      "Body": "Flexible Rubber Stalk"
+    }
+  },
+  {
+    id: "sba-ele-031",
+    name: "Hero Passion Pro / Glamour / Super Splendor OEM Clear-Lens Indicator Pair",
+    brand: "Hero",
+    category: "Electricals",
+    partNumber: "HMC-IND-PAS",
+    compatibleModels: ["Passion Pro", "Glamour 125", "Super Splendor", "HF Deluxe"],
+    price: 260,
+    mrp: 360,
+    stock: 40,
+    badge: "OE Plug Coupler",
+    isGenuine: true,
+    image: "images/products/sba-ele-031.jpg",
+    description: "Crystal clear outer lens with factory amber bulb and OEM 2-pin wiring coupler for direct replacement on Hero commuter bikes.",
+    specs: {
+      "Voltage": "12V 10W Amber Bulb",
+      "Pack Size": "Pair (Left + Right)",
+      "Connector": "Hero OE 2-Pin Plug"
+    }
+  },
+  {
+    id: "sba-ele-032",
+    name: "Hero Splendor Plus / Pro OE Clear-Body Bulb Indicator Assembly (Set of 4)",
+    brand: "Hero",
+    category: "Electricals",
+    partNumber: "HMC-IND-SPL4",
+    compatibleModels: ["Splendor Plus", "Splendor Pro", "Splendor Plus XTEC", "CD Deluxe"],
+    price: 460,
+    mrp: 620,
+    stock: 36,
+    badge: "All-4 Complete Kit",
+    isGenuine: true,
+    image: "images/products/sba-ele-032.jpg",
+    description: "Full 4-piece Hero Splendor factory rectangular turn signal lamp set with amber reflector domes and weather-sealed wire boots.",
+    specs: {
+      "Voltage": "12V Halogen + Wiring",
+      "Pack Size": "Complete Set of 4",
+      "Fitment": "Hero Splendor Series"
+    }
+  },
+  {
+    id: "sba-ele-033",
+    name: "Bajaj Pulsar 150 / 180 / 220F Flexible 3-LED Amber Turn Signal (Pair)",
+    brand: "Bajaj",
+    category: "Electricals",
+    partNumber: "BAJ-IND-P150",
+    compatibleModels: ["Pulsar 150", "Pulsar 180", "Pulsar 125", "Pulsar 220F"],
+    price: 240,
+    mrp: 340,
+    stock: 42,
+    badge: "Pulsar Direct Bolt",
+    isGenuine: true,
+    image: "images/products/sba-ele-033.jpg",
+    description: "Factory-style pointed spear amber LED blinkers with threaded 10mm locknuts for Bajaj Pulsar 125, 150, 180 & 220F.",
+    specs: {
+      "Voltage": "12V Low-Draw LED",
+      "Pack Size": "Pair (2 Pieces)",
+      "Mount": "10mm Threaded Bolt"
+    }
+  },
+  {
+    id: "sba-ele-034",
+    name: "Bajaj Pulsar NS200 / RS200 / Dominar Smoked Bar LED Indicator (Set of 4)",
+    brand: "Bajaj",
+    category: "Electricals",
+    partNumber: "BAJ-IND-NS4",
+    compatibleModels: ["Pulsar NS200", "Pulsar NS160", "Pulsar RS200", "Dominar 400"],
+    price: 580,
+    mrp: 790,
+    stock: 26,
+    badge: "NS / RS Sleek Blade",
+    isGenuine: false,
+    image: "images/products/sba-ele-034.jpg",
+    description: "Slim smoked lens linear LED indicator set matching the sharp BS6 Pulsar NS200, RS200 and Dominar 400 turn signal styling.",
+    specs: {
+      "Voltage": "12V SMD Strip LED",
+      "Pack Size": "Set of 4",
+      "Finish": "Smoked Lens / Matte Stalk"
+    }
+  },
+  {
+    id: "sba-ele-035",
+    name: "TVS Apache RTR 160 / 180 / 200 & Raider OEM Clear Indicator (Set of 4)",
+    brand: "TVS",
+    category: "Electricals",
+    partNumber: "TVS-IND-RTR4",
+    compatibleModels: ["Apache RTR 160", "Apache RTR 180", "Apache RTR 200 4V", "Raider 125"],
+    price: 520,
+    mrp: 690,
+    stock: 30,
+    badge: "Apache Factory Match",
+    isGenuine: true,
+    image: "images/products/sba-ele-035.jpg",
+    description: "Original-shape TVS Apache multi-reflector clear indicator housings with high-intensity amber bulbs and long lead harnesses.",
+    specs: {
+      "Voltage": "12V 10W Bulb Included",
+      "Pack Size": "Set of 4 (Front & Rear)",
+      "Fitment": "All Apache RTR Models"
+    }
+  },
+  {
+    id: "sba-ele-036",
+    name: "KTM Duke 125 / 200 / 250 / 390 High-Bright Amber LED Blinkers (Set of 4)",
+    brand: "KTM",
+    category: "Electricals",
+    partNumber: "KTM-IND-LED4",
+    compatibleModels: ["Duke 125", "Duke 200", "Duke 250", "Duke 390", "RC 200"],
+    price: 640,
+    mrp: 890,
+    stock: 28,
+    badge: "IP67 Waterproof",
+    isGenuine: false,
+    image: "images/products/sba-ele-036.jpg",
+    description: "Ultra-bright SMD LED clear-lens indicators with flexible ribbed neck and rust-free steel nuts built for KTM Duke & RC series.",
+    specs: {
+      "Voltage": "12V High-Output LED",
+      "Pack Size": "Set of 4",
+      "Ingress": "Waterproof All-Weather"
+    }
+  },
+  {
+    id: "sba-ele-037",
+    name: "Yamaha R15 V3 / V4 / MT-15 & Suzuki Gixxer Flush-Mount Mini LED Indicators",
+    brand: "Yamaha",
+    category: "Electricals",
+    partNumber: "YAM-IND-FLUSH",
+    compatibleModels: ["R15 V3", "R15 V4", "MT-15", "Suzuki Gixxer SF", "Pulsar RS200"],
+    price: 390,
+    mrp: 540,
+    stock: 24,
+    badge: "Fairing Flush Fit",
+    isGenuine: false,
+    image: "images/products/sba-ele-037.jpg",
+    description: "Low-profile smoked flush-mount mini dot LED fairing blinkers that eliminate protruding stalks on faired sports bikes.",
+    specs: {
+      "Voltage": "12V Amber LED Matrix",
+      "Pack Size": "Pair (Fairing Flush)",
+      "Finish": "Smoked Sport Lens"
+    }
+  },
+  {
+    id: "sba-ele-038",
+    name: "Royal Enfield Classic 350 / Interceptor Genuine Silver Chrome LED Indicators",
+    brand: "Royal Enfield",
+    category: "Electricals",
+    partNumber: "KXA00078-IND",
+    compatibleModels: ["Classic 350", "Meteor 350", "Bullet 350", "Interceptor 650", "Continental GT 650"],
+    price: 3850,
+    mrp: 4800,
+    stock: 10,
+    badge: "RE Genuine KXA00078",
+    isGenuine: true,
+    image: "images/products/sba-ele-038.jpg",
+    description: "Royal Enfield Genuine GMA Machined Silver Bullet LED Indicator Set of 4 complete with heavy-duty black rubber stay mounts.",
+    specs: {
+      "Voltage": "12V Genuine RE LED",
+      "Pack Size": "Full Set of 4 + Mounts",
+      "Finish": "Machined Silver Chrome"
+    }
+  },
+  {
+    id: "sba-ele-039",
+    name: "Royal Enfield Classic / Bullet / Himalayan Matte Black LED Indicators (KXA00079)",
+    brand: "Royal Enfield",
+    category: "Electricals",
+    partNumber: "KXA00079-IND",
+    compatibleModels: ["Classic 350", "Hunter 350", "Himalayan 411", "Bullet 350", "Meteor 350"],
+    price: 3850,
+    mrp: 4800,
+    stock: 11,
+    badge: "RE Genuine KXA00079",
+    isGenuine: true,
+    image: "images/products/sba-ele-039.jpg",
+    description: "Factory Royal Enfield blackout anodized LED turn signal kit with clear optics and OE anti-vibration clamp mounts.",
+    specs: {
+      "Voltage": "12V Genuine RE LED",
+      "Pack Size": "Full Set of 4 + Mounts",
+      "Finish": "Stealth Matte Black"
+    }
+  },
+  {
+    id: "sba-ele-040",
+    name: "Royal Enfield / Jawa 42 / Yezdi Mini CNC Metal Bullet Turn Signals (Pair)",
+    brand: "Royal Enfield",
+    category: "Electricals",
+    partNumber: "RE-IND-MINIB",
+    compatibleModels: ["Classic 350", "Jawa 42", "Yezdi Roadster", "Bullet 350", "Ronin 225"],
+    price: 440,
+    mrp: 590,
+    stock: 22,
+    badge: "Retro Metal Housing",
+    isGenuine: false,
+    image: "images/products/sba-ele-040.jpg",
+    description: "Compact CNC-machined black bullet metal shell indicators delivering crisp amber projector beam light for retro cruisers.",
+    specs: {
+      "Voltage": "12V Projector LED",
+      "Material": "CNC Aluminium Shell",
+      "Pack Size": "Pair (2 Pieces)"
+    }
+  },
+  {
+    id: "sba-ele-041",
+    name: "All 2-Wheelers 12V Hazard Flasher Relay + 4 Amber LED Bulb Indicator Kit",
+    brand: "Universal",
+    category: "Electricals",
+    partNumber: "UNI-IND-HAZ16",
+    compatibleModels: ["Activa 6G", "Jupiter", "Access 125", "Splendor Plus", "Classic 350", "CB Shine 125"],
+    price: 480,
+    mrp: 650,
+    stock: 30,
+    badge: "16-Pattern Flasher + 4 Bulbs",
+    isGenuine: false,
+    image: "images/products/sba-ele-041.jpg",
+    description: "Complete indicator upgrade kit bundling a 12V waterproof 16-mode hazard relay, ON/OFF handlebar switch & 4 SMD BAU15s LED bulbs.",
+    specs: {
+      "Compatibility": "All Scooters & Motorcycles",
+      "Includes": "Flasher Relay + Switch + 4 LEDs",
+      "Rating": "12V DC 10W x 4"
+    }
+  },
+  {
+    id: "sba-ele-042",
+    name: "Honda Activa 6G / 5G / CB Shine & Scooters Mini Amber Projector Indicator (Pair)",
+    brand: "Honda",
+    category: "Electricals",
+    partNumber: "HON-IND-ACTM",
+    compatibleModels: ["Activa 6G", "Activa 5G", "Dio 110", "CB Shine 125", "Suzuki Access 125"],
+    price: 310,
+    mrp: 440,
+    stock: 34,
+    badge: "High-Vis Amber",
+    isGenuine: false,
+    image: "images/products/sba-ele-042.jpg",
+    description: "Waterproof black-body amber halo projector turn signals with heavy copper harness ideal for scooters and commuter motorcycles.",
+    specs: {
+      "Voltage": "12V DC Bright Amber",
+      "Pack Size": "Pair (Left & Right)",
+      "Fitment": "Universal 10mm Mount"
+    }
+  },
+  {
+    id: "sba-ele-043",
+    name: "TVS / Bajaj / Yamaha R250 Dual-Color Amber & Blue Sequential LED Indicators (Pair)",
+    brand: "Universal",
+    category: "Electricals",
+    partNumber: "UNI-IND-R250S",
+    compatibleModels: ["Apache RTR 160 4V", "Yamaha FZ-S", "MT-15", "Pulsar N160", "Raider 125"],
+    price: 360,
+    mrp: 490,
+    stock: 28,
+    badge: "Sequential Flowing LED",
+    isGenuine: false,
+    image: "images/products/sba-ele-043.jpg",
+    description: "Winglet-style dynamic sequential amber blinkers with built-in blue DRL accent strips and flexible shock-absorbent necks.",
+    specs: {
+      "Voltage": "12V Sequential Flowing LED",
+      "Lighting": "Amber Turn + Blue DRL",
+      "Pack Size": "Pair (2 Pieces)"
+    }
   }
 ];
 
@@ -3244,10 +4176,10 @@ const CATEGORIES = [
   { id: "Engine Parts", name: "Engine Parts", icon: "cpu", count: PRODUCTS_DATA.filter(p => p.category === "Engine Parts").length, desc: "Cylinder bore kits, valves, clutch plates & filters" },
   { id: "Brakes & Discs", name: "Brakes & Discs", icon: "disc", count: PRODUCTS_DATA.filter(p => p.category === "Brakes & Discs").length, desc: "Brake shoes, sintered disc pads & petal rotors" },
   { id: "Chains & Sprockets", name: "Chains & Sprockets", icon: "link", count: PRODUCTS_DATA.filter(p => p.category === "Chains & Sprockets").length, desc: "Rolon gold brass kits, O-ring & X-ring drive chains" },
-  { id: "Electricals", name: "Electricals & Lights", icon: "zap", count: PRODUCTS_DATA.filter(p => p.category === "Electricals").length, desc: "Exide, Amaron, SF, Tata Green 2.5LB–14LB batteries, LEDs & plugs" },
+  { id: "Electricals", name: "Electricals & Lights", icon: "zap", count: PRODUCTS_DATA.filter(p => p.category === "Electricals").length, desc: "Exide, Amaron, SF 2.5LB–14LB batteries, LED & OEM indicators, plugs" },
   { id: "Tyres & Tubes", name: "Tyres & Tubes", icon: "circle", count: PRODUCTS_DATA.filter(p => p.category === "Tyres & Tubes").length, desc: "MRF, CEAT, Apollo, TVS Eurogrip, Michelin, Ralco, JK & Pirelli tyres" },
   { id: "Cables", name: "Cables & Levers", icon: "git-commit", count: PRODUCTS_DATA.filter(p => p.category === "Cables").length, desc: "Teflon clutch cables, throttle & combi-brake cables" },
   { id: "Suspension", name: "Suspension & Fork", icon: "activity", count: PRODUCTS_DATA.filter(p => p.category === "Suspension").length, desc: "Monoshocks, fork legs, oil seals & rear damper sets" },
-  { id: "Accessories", name: "Accessories & Body", icon: "shield", count: PRODUCTS_DATA.filter(p => p.category === "Accessories").length, desc: "Helmets, crash bars, steel guards & phone mounts" },
+  { id: "Accessories", name: "Accessories & Body", icon: "shield", count: PRODUCTS_DATA.filter(p => p.category === "Accessories").length, desc: "Front visors, front & rear fenders, tyre huggers, guards & mounts" },
   { id: "Oils & Lubricants", name: "Oils & Lubricants", icon: "droplet", count: PRODUCTS_DATA.filter(p => p.category === "Oils & Lubricants").length, desc: "Motul, Castrol, Shell, Total, Valvoline, Gulf & OEM 4T oils" }
 ];
